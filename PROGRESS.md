@@ -35,7 +35,7 @@ Setiap task diselesaikan dengan urutan: tulis tes → bangun → tes lulus → c
 - [x] Task 4 · Aset: logo, feed, ilustrasi sementara, ikon & elemen grafis
 
 ### Fase 2 — Bangun halaman
-- [ ] Task 5 · Navigasi, footer, tombol "Chat Admin" melayang
+- [x] Task 5 · Navigasi, footer, tombol "Chat Admin" melayang
 - [ ] Task 6 · Hero, Kenapa KIRA, Program Unggulan
 - [ ] Task 7 · Pemilih jenjang "Kelas yang cocok untuk anak saya" + Jalur Belajar
 - [ ] Task 8 · Perangkat, Untuk Sekolah, Galeri, FAQ, Kontak & Peta

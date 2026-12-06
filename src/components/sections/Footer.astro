@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import logoNeg from '../../assets/brand/logo-negative.png';
+import Icon from '../ui/Icon.astro';
+import { site } from '../../data/site';
+import { contactItems } from '../../lib/links';
+const items = contactItems(site);
+const year = new Date().getFullYear();
+---
+<footer class="relative overflow-hidden bg-teal pb-24 text-white sm:pb-10">
+  <div class="mx-auto grid max-w-7xl gap-10 px-5 pt-14 md:grid-cols-[1.2fr_1fr_1fr] lg:px-8">
+    <div>
+      <Image src={logoNeg} alt="KIRA Academy" width={180} class="h-14 w-auto" />
+      <p class="mt-4 max-w-sm text-white/85">Pusat pembelajaran teknologi untuk anak dan remaja — Robotics, Drone & AI.</p>
+      <p class="mt-3 font-heading text-lg font-semibold italic text-orange-soft">Learn Today, Create Tomorrow.</p>
+    </div>
+    <div>
+      <h2 class="font-heading text-sm font-semibold tracking-wider text-white/70 uppercase">Jelajahi</h2>
+      <ul class="mt-4 space-y-2">
+        <li><a class="hover:underline" href="#program">Program</a></li>
+        <li><a class="hover:underline" href="#jenjang">Kelas per Jenjang</a></li>
+        <li><a class="hover:underline" href="#sekolah">Untuk Sekolah</a></li>
+        <li><a class="hover:underline" href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="font-heading text-sm font-semibold tracking-wider text-white/70 uppercase">Hubungi</h2>
+      <ul class="mt-4 space-y-3">
+        {items.map((it) => (
+          <li>
+            <a href={it.href} target="_blank" rel="noopener noreferrer" class="flex gap-3 hover:underline">
+              <Icon name={it.kind === 'address' ? 'pin' : it.kind === 'email' ? 'mail' : it.kind} class="mt-0.5 size-5 shrink-0" />
+              <span class="text-sm">{it.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <p class="mx-auto mt-10 max-w-7xl border-t border-white/20 px-5 pt-6 text-sm text-white/70 lg:px-8">© {year} KIRA Academy. Semua hak dilindungi.</p>
+</footer>
