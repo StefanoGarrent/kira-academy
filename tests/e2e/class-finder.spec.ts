@@ -56,3 +56,22 @@ test.describe('tanpa JavaScript', () => {
     }
   });
 });
+
+test('indikator tab meluncur halus ke jenjang yang dipilih', async ({ page }) => {
+  await page.goto('/');
+  const ind = page.locator('#jenjang [data-tab-indicator]');
+  await ind.scrollIntoViewIfNeeded();
+  await expect(ind).toBeVisible();
+  const box = async (sel: string) => (await page.locator(sel).boundingBox())!;
+  const near = (a: { x: number; y: number; width: number }, b: { x: number; y: number; width: number }) =>
+    Math.abs(a.x - b.x) < 2 && Math.abs(a.y - b.y) < 2 && Math.abs(a.width - b.width) < 2;
+  await expect.poll(async () => near(await box('#jenjang [data-tab-indicator]'), await box('[data-level="sd-1-3"]'))).toBe(true);
+  const start = await box('#jenjang [data-tab-indicator]');
+  await page.locator('[data-level="sma"]').click();
+  await page.waitForTimeout(90);
+  const mid = await box('#jenjang [data-tab-indicator]');
+  const target = await box('[data-level="sma"]');
+  expect(near(mid, start), 'indikator belum bergerak').toBe(false);
+  expect(near(mid, target), 'indikator langsung melompat').toBe(false);
+  await expect.poll(async () => near(await box('#jenjang [data-tab-indicator]'), await box('[data-level="sma"]'))).toBe(true);
+});

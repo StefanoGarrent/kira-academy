@@ -16,7 +16,8 @@ const register = registerLink(site);
       <p class="mt-4 text-ink/70">Pilih jenjang sekolah anak Anda untuk melihat kelas robotics yang sesuai.</p>
     </div>
 
-    <div role="tablist" aria-label="Pilih jenjang" class="mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-3 rounded-[1.75rem] bg-aqua/60 p-2 sm:grid-cols-4" data-reveal>
+    <div role="tablist" aria-label="Pilih jenjang" class="group relative mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-3 rounded-[1.75rem] bg-aqua/60 p-2 sm:grid-cols-4" data-reveal>
+      <span data-tab-indicator aria-hidden="true" class="pointer-events-none absolute top-0 left-0 hidden rounded-[1.25rem] bg-grad-teal-deep shadow-lg shadow-teal/30 group-data-[enhanced]:block"></span>
       {entryClasses.map((c, i) => (
         <button
           type="button"
@@ -26,7 +27,7 @@ const register = registerLink(site);
           aria-controls={`panel-${c.id}`}
           aria-selected={i === 0 ? 'true' : 'false'}
           tabindex={i === 0 ? 0 : -1}
-          class="rounded-[1.25rem] px-4 py-3 font-heading font-semibold text-teal-dark transition hover:bg-white/70 aria-selected:bg-grad-teal-deep aria-selected:text-white aria-selected:shadow-lg aria-selected:shadow-teal/30"
+          class="relative z-10 rounded-[1.25rem] px-4 py-3 font-heading font-semibold text-teal-dark transition-colors duration-300 hover:bg-white/70 aria-selected:bg-grad-teal-deep aria-selected:text-white aria-selected:shadow-lg aria-selected:shadow-teal/30 group-data-[enhanced]:aria-selected:bg-none group-data-[enhanced]:aria-selected:shadow-none group-data-[enhanced]:aria-selected:hover:bg-transparent"
         >
           {c.levelLabel}
         </button>
