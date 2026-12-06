@@ -29,7 +29,7 @@ import { programs } from '../../data/programs';
           </div>
           <div
             data-points
-            class="mx-4 mb-4 flex flex-col rounded-[1.5rem] bg-grad-teal-deep p-6 text-white transition duration-300"
+            class="mx-4 mb-4 flex flex-col rounded-[1.5rem] bg-grad-teal-deep p-6 text-white"
           >
             <h4 class="font-heading text-lg font-semibold">Yang dipelajari</h4>
             <ul class="mt-4 space-y-3">
@@ -73,21 +73,49 @@ import { programs } from '../../data/programs';
   #program[data-enhanced] [data-flip] {
     display: block;
   }
+  /* Buka: muncul & naik halus. Tutup: memudar & turun perlahan, baru disembunyikan setelah selesai. */
+  #program[data-enhanced] [data-points] {
+    transition:
+      opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      clip-path 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0s;
+    clip-path: inset(0 0 0 0 round 0);
+  }
+  #program[data-enhanced] [data-points] li {
+    transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #program[data-enhanced] [data-program][data-open] [data-points] li:nth-child(2) { transition-delay: 0.06s; }
+  #program[data-enhanced] [data-program][data-open] [data-points] li:nth-child(3) { transition-delay: 0.12s; }
+  #program[data-enhanced] [data-program][data-open] [data-points] li:nth-child(4) { transition-delay: 0.18s; }
+  #program[data-enhanced] [data-program][data-open] [data-points] li:nth-child(5) { transition-delay: 0.24s; }
   #program[data-enhanced] [data-program]:not([data-open]) [data-points] {
     visibility: hidden;
     opacity: 0;
     transform: translateY(1.5rem);
+    clip-path: inset(35% 0 0 0 round 2rem 2rem 0 0);
+    transition:
+      opacity 0.45s ease 0.05s,
+      transform 0.55s cubic-bezier(0.55, 0, 0.45, 1),
+      clip-path 0.55s cubic-bezier(0.55, 0, 0.45, 1),
+      visibility 0s linear 0.55s;
   }
-  @media (hover: hover) and (pointer: fine) {
-    #program[data-enhanced] [data-program]:hover [data-points] {
-      visibility: visible;
-      opacity: 1;
-      transform: none;
+  #program[data-enhanced] [data-program]:not([data-open]) [data-points] li {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #program[data-enhanced] [data-points],
+    #program[data-enhanced] [data-points] li {
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
     }
   }
 </style>
 <script>
+  // Desktop (mouse): panel ikut hover/fokus, klik tidak mengunci. HP (sentuh): ketuk tombol untuk buka/tutup.
   const section = document.getElementById('program');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   if (section) {
     section.querySelectorAll<HTMLElement>('[data-program]').forEach((card) => {
       const btn = card.querySelector<HTMLButtonElement>('[data-flip]')!;
@@ -95,10 +123,19 @@ import { programs } from '../../data/programs';
       const set = (open: boolean) => {
         card.toggleAttribute('data-open', open);
         btn.setAttribute('aria-expanded', String(open));
-        label.textContent = open ? 'Tutup' : 'Lihat yang dipelajari';
+        label.textContent = open ? (finePointer.matches ? 'Geser kursor untuk menutup' : 'Tutup') : 'Lihat yang dipelajari';
       };
       set(false);
-      btn.addEventListener('click', () => set(!card.hasAttribute('data-open')));
+      const mouse = (e: PointerEvent) => e.pointerType === 'mouse' && finePointer.matches;
+      card.addEventListener('pointerenter', (e) => mouse(e) && set(true));
+      card.addEventListener('pointerleave', (e) => mouse(e) && set(false));
+      card.addEventListener('focusout', (e) => {
+        if (finePointer.matches && !card.contains(e.relatedTarget as Node)) set(false);
+      });
+      btn.addEventListener('click', (e) => {
+        if (mouse(e as PointerEvent)) return; // desktop: hover yang mengatur
+        set(!card.hasAttribute('data-open'));
+      });
     });
     section.setAttribute('data-enhanced', '');
   }
