@@ -1,0 +1,41 @@
+import { test, expect } from '@playwright/test';
+
+const IG = 'https://www.instagram.com/kira_academy/';
+
+test('hero: judul, CTA instagram & sekolah, lokasi', async ({ page }) => {
+  await page.goto('/');
+  const h1 = page.locator('h1');
+  for (const w of ['Robotics', 'Drone', 'AI']) await expect(h1).toContainText(w);
+  const ig = page.locator('[data-cta="hero-instagram"]');
+  await expect(ig).toHaveAttribute('href', IG);
+  await expect(ig).toContainText('DM kami di Instagram');
+  await expect(page.locator('[data-cta="hero-sekolah"]')).toHaveAttribute('href', '#sekolah');
+  await expect(page.locator('#hero')).toContainText('Jakarta Barat');
+});
+
+test('kenapa KIRA: 4 keunggulan', async ({ page }) => {
+  await page.goto('/');
+  const why = page.locator('#kenapa');
+  for (const t of [/praktik & proyek/i, /instruktur berpengalaman/i, /SD, SMP.*SMA/i, /reguler, workshop.*event/i]) {
+    await expect(why).toContainText(t);
+  }
+});
+
+test('program unggulan: 3 kartu, drone & AI segera hadir', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#program [data-program]')).toHaveCount(3);
+  await expect(page.locator('[data-program="drone"]')).toContainText('Segera hadir');
+  await expect(page.locator('[data-program="ai"]')).toContainText('Segera hadir');
+  await expect(page.locator('[data-program="robotics"]')).not.toContainText('Segera hadir');
+});
+
+test('kartu program bisa dibuka dengan tap/klik tanpa hover', async ({ page }) => {
+  await page.goto('/');
+  const card = page.locator('[data-program="robotics"] [data-flip]');
+  await card.scrollIntoViewIfNeeded();
+  await expect(card).toHaveAttribute('aria-expanded', 'false');
+  await card.click();
+  await expect(card).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('[data-program="robotics"] [data-points]')).toBeVisible();
+  await expect(page.locator('[data-program="robotics"] [data-points]')).toContainText('Belajar logika dan pemrograman');
+});

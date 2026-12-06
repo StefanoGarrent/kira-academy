@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Nav from '../components/sections/Nav.astro';
+import Hero from '../components/sections/Hero.astro';
+import WhyKira from '../components/sections/WhyKira.astro';
+import Programs from '../components/sections/Programs.astro';
 import Footer from '../components/sections/Footer.astro';
 import FloatingChat from '../components/sections/FloatingChat.astro';
 import ogImage from '../assets/feed/feed-01.png';
@@ -11,7 +14,11 @@ const description =
 ---
 <BaseLayout title={title} description={description} ogImage={ogImage.src}>
   <Nav />
-  <main id="top"></main>
+  <main id="top">
+    <Hero />
+    <WhyKira />
+    <Programs />
+  </main>
   <Footer />
   <FloatingChat />
 </BaseLayout>
