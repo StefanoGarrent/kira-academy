@@ -62,3 +62,23 @@ test('kontak: alamat, peta lazy, petunjuk arah, WhatsApp, tanpa email kosong', a
   await expect(wa).toContainText('+6281295031000');
   await expect(page.locator('[data-cta="sekolah-chat"]')).toHaveAttribute('href', 'https://wa.me/6281295031000');
 });
+
+test('FAQ: jawaban membuka & menutup dengan animasi, bukan seketika', async ({ page }) => {
+  await page.goto('/');
+  const btn = page.locator('#faq [aria-controls]').nth(1);
+  const panel = page.locator('#' + (await btn.getAttribute('aria-controls')));
+  await btn.scrollIntoViewIfNeeded();
+  await btn.click();
+  const opening = await panel.evaluate((e) => ({ anims: e.getAnimations().length, h: e.getBoundingClientRect().height, full: e.scrollHeight }));
+  expect(opening.anims, 'tidak ada animasi buka').toBeGreaterThan(0);
+  expect(opening.h, 'langsung terbuka penuh').toBeLessThan(opening.full);
+  await expect.poll(() => panel.evaluate((e) => e.getAnimations({ subtree: true }).length)).toBe(0);
+  const settled = await panel.evaluate((e) => ({ h: e.getBoundingClientRect().height, sh: e.scrollHeight }));
+  expect(Math.abs(settled.h - settled.sh)).toBeLessThanOrEqual(1);
+  await btn.click();
+  await expect(btn).toHaveAttribute('aria-expanded', 'false');
+  const closing = await panel.evaluate((e) => ({ anims: e.getAnimations().length, hidden: e.hidden }));
+  expect(closing.hidden, 'langsung tertutup').toBe(false);
+  expect(closing.anims, 'tidak ada animasi tutup').toBeGreaterThan(0);
+  await expect(panel).toBeHidden();
+});
