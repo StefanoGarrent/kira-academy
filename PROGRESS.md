@@ -32,7 +32,7 @@ Setiap task diselesaikan dengan urutan: tulis tes → bangun → tes lulus → c
 - [x] Task 1 · Siapkan proyek Astro + Tailwind + alat tes, warna & font brand
 - [x] Task 2 · Data kontak & link dari satu tempat (Instagram sekarang, WA/LMS nanti)
 - [x] Task 3 · Riset modul uKit / UGOT / LiteBee + data program, kelas, kurikulum, FAQ
-- [ ] Task 4 · Aset: logo, feed, ilustrasi sementara, ikon & elemen grafis
+- [x] Task 4 · Aset: logo, feed, ilustrasi sementara, ikon & elemen grafis
 
 ### Fase 2 — Bangun halaman
 - [ ] Task 5 · Navigasi, footer, tombol "Chat Admin" melayang
