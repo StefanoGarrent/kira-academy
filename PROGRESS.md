@@ -31,7 +31,7 @@ Setiap task diselesaikan dengan urutan: tulis tes → bangun → tes lulus → c
 ### Fase 1 — Fondasi
 - [x] Task 1 · Siapkan proyek Astro + Tailwind + alat tes, warna & font brand
 - [x] Task 2 · Data kontak & link dari satu tempat (Instagram sekarang, WA/LMS nanti)
-- [ ] Task 3 · Riset modul uKit / UGOT / LiteBee + data program, kelas, kurikulum, FAQ
+- [x] Task 3 · Riset modul uKit / UGOT / LiteBee + data program, kelas, kurikulum, FAQ
 - [ ] Task 4 · Aset: logo, feed, ilustrasi sementara, ikon & elemen grafis
 
 ### Fase 2 — Bangun halaman
@@ -61,7 +61,7 @@ Setiap task diselesaikan dengan urutan: tulis tes → bangun → tes lulus → c
 | Kurikulum Drone (LiteBee) & UGOT | ⏳ sedang disusun | Program & Perangkat |
 | File ilustrasi karakter & maskot asli | ⏳ (sementara dipotong dari guideline) | Hero, dekorasi |
 | Foto kegiatan asli | ⏳ opsional | Galeri, Hero |
-| Review deskripsi kelas & perangkat (draf hasil riset) | ⏳ setelah Task 3 | Pemilih jenjang, Perangkat |
+| Review deskripsi kelas & perangkat (draf hasil riset, lihat docs/research/deskripsi-kelas-perangkat.md) | ⏳ siap direview | Pemilih jenjang, Perangkat |
 | Akun Vercel & domain | ⏳ saat Task 11 | Deploy |
 
 ## Catatan
