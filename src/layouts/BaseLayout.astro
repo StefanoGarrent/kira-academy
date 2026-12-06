@@ -37,5 +37,9 @@ const ogUrl = ogImage ? new URL(ogImage, Astro.site).toString() : undefined;
   </head>
   <body>
     <slot />
+    <script>
+      import { initAnimations } from '../scripts/animations';
+      initAnimations();
+    </script>
   </body>
 </html>

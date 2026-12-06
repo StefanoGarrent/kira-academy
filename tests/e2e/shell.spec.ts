@@ -20,6 +20,7 @@ test('nav memuat logo & link anchor', async ({ page }, info) => {
 
 test('chat melayang ke Instagram', async ({ page }) => {
   await page.goto('/');
+  await page.locator('#jenjang').scrollIntoViewIfNeeded(); // di hero, tombol sengaja disembunyikan
   const chat = page.locator('[data-cta="float-chat"]');
   await expect(chat).toBeVisible();
   await expect(chat).toHaveAttribute('href', IG);

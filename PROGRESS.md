@@ -41,7 +41,7 @@ Setiap task diselesaikan dengan urutan: tulis tes → bangun → tes lulus → c
 - [x] Task 8 · Perangkat, Untuk Sekolah, Galeri, FAQ, Kontak & Peta
 
 ### Fase 3 — Interaksi & animasi
-- [ ] Task 9 · Animasi hero, scroll, count-up; aman untuk HP & reduced motion
+- [x] Task 9 · Animasi hero, scroll, count-up; aman untuk HP & reduced motion
 
 ### Fase 4 — QA
 - [ ] Task 10 · Tes lengkap, skor performa, screenshot desktop & HP, README
