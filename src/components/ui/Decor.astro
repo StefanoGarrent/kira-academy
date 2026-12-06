@@ -1,0 +1,67 @@
+---
+// Elemen grafis brand: gelombang teal–orange, blob, pola titik.
+interface Props {
+  variant: 'wave-top' | 'wave-bottom' | 'blob-teal' | 'blob-orange' | 'dots';
+  class?: string;
+  [key: string]: unknown;
+}
+const { variant, class: cls = '', ...rest } = Astro.props;
+---
+{
+  variant === 'wave-bottom' && (
+    <svg {...rest} class={cls} viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 90c240-60 480-60 720 0s480 60 720 0v70H0z" fill="#00BDAA" opacity=".35" />
+      <path d="M0 110c260-50 520-40 760 10s440 40 680-10v50H0z" fill="#FF8A00" />
+      <path d="M0 130c240-40 500-30 740 5s460 30 700-5v30H0z" fill="#009B91" />
+    </svg>
+  )
+}
+{
+  variant === 'wave-top' && (
+    <svg {...rest} class={cls} viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0h1440v50c-240 50-480 50-720 0S240 0 0 50z" fill="#009B91" />
+      <path d="M0 50c240-50 480-50 720 0s480 50 720 0v14c-240 50-480 50-720 0S240 14 0 64z" fill="#FF8A00" />
+    </svg>
+  )
+}
+{
+  variant === 'blob-teal' && (
+    <svg {...rest} class={cls} viewBox="0 0 200 200" aria-hidden="true">
+      <path
+        d="M40 30c30-25 95-20 125 10s25 90-5 120-100 35-130 5S10 55 40 30z"
+        fill="url(#gt)"
+      />
+      <defs>
+        <linearGradient id="gt" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#009B91" />
+          <stop offset="1" stop-color="#00BDAA" />
+        </linearGradient>
+      </defs>
+    </svg>
+  )
+}
+{
+  variant === 'blob-orange' && (
+    <svg {...rest} class={cls} viewBox="0 0 200 200" aria-hidden="true">
+      <path d="M50 20c40-10 100 5 125 40s10 95-25 115-105 10-130-25S10 30 50 20z" fill="url(#go)" />
+      <defs>
+        <linearGradient id="go" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#FFB347" />
+          <stop offset="1" stop-color="#FF8A00" />
+        </linearGradient>
+      </defs>
+    </svg>
+  )
+}
+{
+  variant === 'dots' && (
+    <svg {...rest} class={cls} viewBox="0 0 120 120" aria-hidden="true">
+      <defs>
+        <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+          <circle cx="4" cy="4" r="3" fill="#00BDAA" />
+        </pattern>
+      </defs>
+      <rect width="120" height="120" fill="url(#dots)" />
+    </svg>
+  )
+}

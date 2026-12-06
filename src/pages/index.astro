@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/sections/Nav.astro';
+import Hero from '../components/sections/Hero.astro';
+import WhyKira from '../components/sections/WhyKira.astro';
+import Programs from '../components/sections/Programs.astro';
+import ClassFinder from '../components/sections/ClassFinder.astro';
+import LearningPath from '../components/sections/LearningPath.astro';
+import Devices from '../components/sections/Devices.astro';
+import ForSchools from '../components/sections/ForSchools.astro';
+import Gallery from '../components/sections/Gallery.astro';
+import Faq from '../components/sections/Faq.astro';
+import Contact from '../components/sections/Contact.astro';
+import Footer from '../components/sections/Footer.astro';
+import FloatingChat from '../components/sections/FloatingChat.astro';
+import ogImage from '../assets/feed/feed-01.png';
+
+const title = 'KIRA Academy — Belajar Robotics, Drone & AI di Jakarta Barat';
+const description =
+  'Pusat pembelajaran teknologi untuk anak dan remaja SD, SMP, SMA di Kalideres, Jakarta Barat. Belajar Robotics, Drone & AI lewat praktik dan proyek.';
+---
+<BaseLayout title={title} description={description} ogImage={ogImage.src}>
+  <Nav />
+  <main id="top">
+    <Hero />
+    <WhyKira />
+    <Programs />
+    <ClassFinder />
+    <LearningPath />
+    <Devices />
+    <ForSchools />
+    <Gallery />
+    <Faq />
+    <Contact />
+  </main>
+  <Footer />
+  <FloatingChat />
+</BaseLayout>

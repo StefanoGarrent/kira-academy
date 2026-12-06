@@ -1,0 +1,68 @@
+# Progres Landing Page KIRA Academy
+
+Terakhir diperbarui: 2026-12-07
+
+Dokumen terkait:
+- Desain: `docs/superpowers/specs/2026-12-07-kira-landing-page-design.md`
+- Rencana kerja: `docs/superpowers/plans/2026-12-07-kira-landing-page.md`
+
+## Alur pengerjaan
+
+```mermaid
+flowchart LR
+  A[0. Persiapan<br/>desain & rencana] --> B[1. Fondasi<br/>proyek, data, aset]
+  B --> C[2. Bangun halaman<br/>section demi section]
+  C --> D[3. Interaksi & animasi]
+  D --> E[4. QA<br/>desktop + HP]
+  E --> F[5. Review owner]
+  F --> G[6. Deploy Vercel]
+```
+
+Setiap task diselesaikan dengan urutan: tulis tes → bangun → tes lulus → commit → centang di sini.
+
+## Checklist
+
+### Fase 0 — Persiapan
+- [x] Analisis brand guideline, logo, feed Instagram, kurikulum
+- [x] Brainstorming kebutuhan & susunan halaman (Layout A)
+- [x] Dokumen desain disetujui
+- [x] Rencana kerja disetujui
+
+### Fase 1 — Fondasi
+- [x] Task 1 · Siapkan proyek Astro + Tailwind + alat tes, warna & font brand
+- [x] Task 2 · Data kontak & link dari satu tempat (Instagram sekarang, WA/LMS nanti)
+- [x] Task 3 · Riset modul uKit / UGOT / LiteBee + data program, kelas, kurikulum, FAQ
+- [x] Task 4 · Aset: logo, feed, ilustrasi sementara, ikon & elemen grafis
+
+### Fase 2 — Bangun halaman
+- [x] Task 5 · Navigasi, footer, tombol "Chat Admin" melayang
+- [x] Task 6 · Hero, Kenapa KIRA, Program Unggulan
+- [x] Task 7 · Pemilih jenjang "Kelas yang cocok untuk anak saya" + Jalur Belajar
+- [x] Task 8 · Perangkat, Untuk Sekolah, Galeri, FAQ, Kontak & Peta
+
+### Fase 3 — Interaksi & animasi
+- [x] Task 9 · Animasi hero, scroll, count-up; aman untuk HP & reduced motion
+
+### Fase 4 — QA
+- [x] Task 10 · Tes lengkap, skor performa, screenshot desktop & HP, README
+
+### Fase 5–6 — Review & rilis
+- [ ] Review tampilan oleh owner KIRA
+- [x] Task 11 · Deploy ke Vercel — live di https://kira-academy-eight.vercel.app (tes e2e 60/60 lulus di situs live; Lighthouse HP: performa 82, aksesibilitas/best practices/SEO 100)
+
+## Menunggu dari KIRA
+
+| Item | Status | Dipakai di |
+|---|---|---|
+| Nomor WhatsApp admin | ⏳ belum ada (sementara → Instagram) | Tombol Chat Admin, Kontak |
+| Alamat email | ⏳ dikirim setelah info owner | Kontak, Footer |
+| Share link Google Maps (blok/nomor ruko) | ⏳ belum ada (sementara pakai pencarian alamat) | Peta & Petunjuk Arah |
+| Detail program Agentic AI | ⏳ ditanyakan ke owner | Kartu AI & Agentic AI |
+| Kurikulum Drone (LiteBee) & UGOT | ⏳ sedang disusun | Program & Perangkat |
+| File ilustrasi karakter & maskot asli | ⏳ (sementara dipotong dari guideline) | Hero, dekorasi |
+| Foto kegiatan asli | ⏳ opsional | Galeri, Hero |
+| Review deskripsi kelas & perangkat (draf hasil riset, lihat docs/research/deskripsi-kelas-perangkat.md) | ⏳ siap direview | Pemilih jenjang, Perangkat |
+| Domain sendiri (mis. kiraacademy.id) | ⏳ belum ada (sementara *.vercel.app) | Deploy |
+
+## Catatan
+- Semua link kontak/daftar diubah di satu file: `src/data/site.ts`.

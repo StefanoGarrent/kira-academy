@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../../assets/brand/logo-horizontal.png';
+import Icon from '../ui/Icon.astro';
+import { site } from '../../data/site';
+import { registerLink } from '../../lib/links';
+
+const links = [
+  { label: 'Program', href: '#program' },
+  { label: 'Jenjang', href: '#jenjang' },
+  { label: 'Untuk Sekolah', href: '#sekolah' },
+  { label: 'Kontak', href: '#kontak' },
+];
+const register = registerLink(site);
+---
+<header data-nav class="sticky top-0 z-40 border-b border-transparent bg-white/85 backdrop-blur-md transition-[border-color,box-shadow] data-[scrolled]:border-aqua data-[scrolled]:shadow-sm">
+  <nav class="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-5 lg:px-8" aria-label="Navigasi utama">
+    <a href="#top" class="shrink-0" aria-label="KIRA Academy — ke atas">
+      <Image src={logo} alt="KIRA Academy" width={150} class="h-11 w-auto" loading="eager" />
+    </a>
+    <ul class="hidden items-center gap-1 md:flex">
+      {links.map((l) => (
+        <li>
+          <a href={l.href} class="rounded-full px-4 py-2 font-medium text-ink/80 transition hover:bg-aqua hover:text-teal-dark">{l.label}</a>
+        </li>
+      ))}
+    </ul>
+    <a
+      href={register}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-cta="nav-instagram"
+      class="hidden items-center gap-2 rounded-full bg-grad-orange px-5 py-2.5 font-heading text-sm font-semibold text-ink shadow-md shadow-orange/30 transition hover:-translate-y-0.5 md:inline-flex"
+    >
+      <Icon name="instagram" class="size-5" /> DM Instagram
+    </a>
+    <button
+      type="button"
+      class="inline-flex size-11 items-center justify-center rounded-full text-teal-dark hover:bg-aqua md:hidden"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      aria-label="Buka menu"
+      data-menu-toggle
+    >
+      <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" data-icon-open />
+        <path d="M6 6l12 12M18 6L6 18" data-icon-close class="hidden" />
+      </svg>
+    </button>
+  </nav>
+  <div id="mobile-menu" hidden class="border-t border-aqua bg-white px-5 pb-6 md:hidden">
+    <ul class="flex flex-col py-2">
+      {links.map((l) => (
+        <li>
+          <a href={l.href} class="block rounded-xl px-3 py-3 text-lg font-medium text-ink hover:bg-aqua">{l.label}</a>
+        </li>
+      ))}
+    </ul>
+    <a
+      href={register}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-cta="menu-instagram"
+      class="mt-2 flex items-center justify-center gap-2 rounded-full bg-grad-orange px-5 py-3 font-heading font-semibold text-ink"
+    >
+      <Icon name="instagram" class="size-5" /> DM kami di Instagram
+    </a>
+  </div>
+</header>
+<script>
+  import { initNav } from '../../scripts/nav';
+  initNav();
+</script>
