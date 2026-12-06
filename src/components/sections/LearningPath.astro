@@ -10,20 +10,22 @@ import { modules, stages } from '../../data/curriculum';
     </div>
 
     <div class="relative mt-14">
-      <!-- garis: horizontal di desktop, vertikal di HP -->
-      <svg class="absolute top-10 right-[10%] left-[10%] hidden h-2 lg:block" viewBox="0 0 1000 8" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 4H1000" stroke="rgba(255,255,255,.25)" stroke-width="6" stroke-linecap="round" />
-        <path data-anim="path-line" d="M0 4H1000" stroke="#FF8A00" stroke-width="6" stroke-linecap="round" pathLength="1" />
-      </svg>
-      <svg class="absolute top-6 bottom-6 left-[2.45rem] w-2 lg:hidden" viewBox="0 0 8 1000" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M4 0V1000" stroke="rgba(255,255,255,.25)" stroke-width="6" stroke-linecap="round" />
-        <path data-anim="path-line" d="M4 0V1000" stroke="#FF8A00" stroke-width="6" stroke-linecap="round" pathLength="1" />
-      </svg>
-
       <ol class="relative grid gap-6 lg:grid-cols-5">
         {stages.map((s, i) => (
-          <li data-stage={s.id} class="flex gap-5 lg:flex-col lg:items-center lg:text-center" data-reveal>
-            <span class="relative z-10 grid size-20 shrink-0 place-items-center rounded-full bg-white font-heading text-2xl font-bold text-teal-dark shadow-xl ring-8 ring-white/20">
+          <li data-stage={s.id} class="relative flex gap-5 lg:flex-col lg:items-center lg:text-center" data-reveal>
+            {i < stages.length - 1 && (
+              <span
+                data-path-track
+                aria-hidden="true"
+                class="pointer-events-none absolute top-10 left-10 h-[calc(100%+1.5rem)] w-1.5 -translate-x-1/2 rounded-full bg-white/25 lg:left-1/2 lg:h-1.5 lg:w-[calc(100%+1.5rem)] lg:translate-x-0 lg:-translate-y-1/2"
+              >
+                <span data-path-fill class="block size-full origin-top scale-y-(--p,1) rounded-full bg-orange lg:origin-left lg:scale-x-(--p,1) lg:scale-y-100"></span>
+              </span>
+            )}
+            <span
+              data-stage-dot
+              class="relative z-10 grid size-20 shrink-0 place-items-center rounded-full bg-white font-heading text-2xl font-bold text-teal-dark shadow-xl ring-8 ring-white/20 transition-colors duration-500 data-[reached]:bg-orange data-[reached]:text-ink data-[reached]:ring-orange/30"
+            >
               {i + 1}
             </span>
             <div class="rounded-3xl bg-white/10 p-5 backdrop-blur-sm ring-1 ring-white/20 lg:w-full">
@@ -36,11 +38,12 @@ import { modules, stages } from '../../data/curriculum';
       </ol>
     </div>
 
-    <details class="group mx-auto mt-12 max-w-4xl rounded-3xl bg-white text-ink shadow-xl">
+    <details data-modules class="group mx-auto mt-12 max-w-4xl rounded-3xl bg-white text-ink shadow-xl">
       <summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-3xl px-6 py-5 font-heading font-semibold text-teal-dark">
         Lihat {modules.length} modul kurikulum robotics
-        <span class="grid size-9 place-items-center rounded-full bg-aqua transition group-open:rotate-45" aria-hidden="true">+</span>
+        <span data-modules-icon class="grid size-9 place-items-center rounded-full bg-aqua transition duration-500 group-open:rotate-45" aria-hidden="true">+</span>
       </summary>
+      <div data-collapse>
       <ol class="grid gap-2 px-6 pb-6 sm:grid-cols-2">
         {modules.map((m) => (
           <li class="flex items-baseline gap-3 rounded-2xl bg-aqua/50 px-4 py-3">
@@ -52,6 +55,34 @@ import { modules, stages } from '../../data/curriculum';
           </li>
         ))}
       </ol>
+      </div>
     </details>
   </div>
 </section>
+<script>
+  import { slide } from '../../scripts/collapse';
+  const details = document.querySelector<HTMLDetailsElement>('#jalur [data-modules]');
+  if (details) {
+    const body = details.querySelector<HTMLElement>('[data-collapse]')!;
+    const icon = details.querySelector<HTMLElement>('[data-modules-icon]')!;
+    details.querySelector('summary')!.addEventListener('click', (e) => {
+      e.preventDefault();
+      const opening = !details.open || details.hasAttribute('data-closing');
+      icon.style.rotate = opening ? '45deg' : '0deg';
+      if (opening) {
+        const from = details.open ? body.getBoundingClientRect().height : 0;
+        details.removeAttribute('data-closing');
+        details.open = true;
+        slide(body, true, { from, items: body.querySelectorAll<HTMLElement>('li') });
+      } else {
+        details.setAttribute('data-closing', '');
+        slide(body, false, {
+          done: () => {
+            details.removeAttribute('data-closing');
+            details.open = false;
+          },
+        });
+      }
+    });
+  }
+</script>
