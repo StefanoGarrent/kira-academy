@@ -16,7 +16,7 @@ test('untuk sekolah: layanan & CTA chat', async ({ page }) => {
   await page.goto('/');
   const s = page.locator('#sekolah');
   for (const t of ['Ekstrakurikuler', 'Kunjungan Sekolah', 'Workshop']) await expect(s).toContainText(t);
-  await expect(page.locator('[data-cta="sekolah-chat"]')).toHaveAttribute('href', IG);
+  await expect(page.locator('[data-cta="sekolah-chat"]')).toHaveAttribute('href', 'https://wa.me/6281295031000');
 });
 
 test('galeri: 5 feed, link instagram, tombol geser', async ({ page }) => {
@@ -46,7 +46,7 @@ test('FAQ: 6 pertanyaan, buka-tutup dengan keyboard', async ({ page }) => {
   await expect(first).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('kontak: alamat, peta lazy, petunjuk arah, tanpa link kosong', async ({ page }) => {
+test('kontak: alamat, peta lazy, petunjuk arah, WhatsApp, tanpa email kosong', async ({ page }) => {
   await page.goto('/');
   const k = page.locator('#kontak');
   await expect(k).toContainText(ADDRESS);
@@ -57,5 +57,8 @@ test('kontak: alamat, peta lazy, petunjuk arah, tanpa link kosong', async ({ pag
     'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(ADDRESS),
   );
   await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
-  await expect(page.locator('a[href*="wa.me"]')).toHaveCount(0);
+  const wa = k.locator('a[href="https://wa.me/6281295031000"]');
+  await expect(wa).toHaveCount(1);
+  await expect(wa).toContainText('+6281295031000');
+  await expect(page.locator('[data-cta="sekolah-chat"]')).toHaveAttribute('href', 'https://wa.me/6281295031000');
 });

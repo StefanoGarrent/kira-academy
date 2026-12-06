@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const IG = 'https://www.instagram.com/kira_academy/';
+const WA = 'https://wa.me/6281295031000';
 
 test('nav memuat logo & link anchor', async ({ page }, info) => {
   await page.goto('/');
@@ -18,16 +18,16 @@ test('nav memuat logo & link anchor', async ({ page }, info) => {
   }
 });
 
-test('chat melayang ke Instagram', async ({ page }) => {
+test('chat melayang ke WhatsApp admin', async ({ page }) => {
   await page.goto('/');
   await page.locator('#jenjang').scrollIntoViewIfNeeded(); // di hero, tombol sengaja disembunyikan
   const chat = page.locator('[data-cta="float-chat"]');
   await expect(chat).toBeVisible();
-  await expect(chat).toHaveAttribute('href', IG);
+  await expect(chat).toHaveAttribute('href', WA);
   await expect(chat).toHaveAttribute('target', '_blank');
   await expect(chat).toHaveAttribute('rel', /noopener/);
   await expect(chat).toContainText('Chat Admin');
-  await expect(chat.locator('[data-icon="instagram"]')).toHaveCount(1);
+  await expect(chat.locator('[data-icon="whatsapp"]')).toHaveCount(1);
 });
 
 test('menu HP bisa dipakai keyboard', async ({ page }, info) => {
