@@ -21,7 +21,7 @@ const register = registerLink(site);
     <ul class="hidden items-center gap-1 md:flex">
       {links.map((l) => (
         <li>
-          <a href={l.href} class="rounded-full px-4 py-2 font-medium text-ink/80 transition hover:bg-aqua hover:text-teal">{l.label}</a>
+          <a href={l.href} class="rounded-full px-4 py-2 font-medium text-ink/80 transition hover:bg-aqua hover:text-teal-dark">{l.label}</a>
         </li>
       ))}
     </ul>
@@ -30,13 +30,13 @@ const register = registerLink(site);
       target="_blank"
       rel="noopener noreferrer"
       data-cta="nav-instagram"
-      class="hidden items-center gap-2 rounded-full bg-grad-orange px-5 py-2.5 font-heading text-sm font-semibold text-white shadow-md shadow-orange/30 transition hover:-translate-y-0.5 md:inline-flex"
+      class="hidden items-center gap-2 rounded-full bg-grad-orange px-5 py-2.5 font-heading text-sm font-semibold text-ink shadow-md shadow-orange/30 transition hover:-translate-y-0.5 md:inline-flex"
     >
       <Icon name="instagram" class="size-5" /> DM Instagram
     </a>
     <button
       type="button"
-      class="inline-flex size-11 items-center justify-center rounded-full text-teal hover:bg-aqua md:hidden"
+      class="inline-flex size-11 items-center justify-center rounded-full text-teal-dark hover:bg-aqua md:hidden"
       aria-controls="mobile-menu"
       aria-expanded="false"
       aria-label="Buka menu"
@@ -61,7 +61,7 @@ const register = registerLink(site);
       target="_blank"
       rel="noopener noreferrer"
       data-cta="menu-instagram"
-      class="mt-2 flex items-center justify-center gap-2 rounded-full bg-grad-orange px-5 py-3 font-heading font-semibold text-white"
+      class="mt-2 flex items-center justify-center gap-2 rounded-full bg-grad-orange px-5 py-3 font-heading font-semibold text-ink"
     >
       <Icon name="instagram" class="size-5" /> DM kami di Instagram
     </a>

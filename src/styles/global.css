@@ -2,6 +2,7 @@
 
 @theme {
   --color-teal: #009b91;
+  --color-teal-dark: #007a72;
   --color-turquoise: #00bdaa;
   --color-orange: #ff8a00;
   --color-orange-soft: #ffb347;
@@ -13,6 +14,9 @@
 
 @utility bg-grad-teal {
   background-image: linear-gradient(135deg, #009b91, #00bdaa);
+}
+@utility bg-grad-teal-deep {
+  background-image: linear-gradient(135deg, #007a72, #009b91);
 }
 @utility bg-grad-orange {
   background-image: linear-gradient(135deg, #ffb347, #ff8a00);

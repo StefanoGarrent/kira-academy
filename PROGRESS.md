@@ -44,7 +44,7 @@ Setiap task diselesaikan dengan urutan: tulis tes → bangun → tes lulus → c
 - [x] Task 9 · Animasi hero, scroll, count-up; aman untuk HP & reduced motion
 
 ### Fase 4 — QA
-- [ ] Task 10 · Tes lengkap, skor performa, screenshot desktop & HP, README
+- [x] Task 10 · Tes lengkap, skor performa, screenshot desktop & HP, README
 
 ### Fase 5–6 — Review & rilis
 - [ ] Review tampilan oleh owner KIRA

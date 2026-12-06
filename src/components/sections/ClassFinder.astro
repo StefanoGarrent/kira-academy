@@ -11,7 +11,7 @@ const register = registerLink(site);
   <Decor variant="dots" class="pointer-events-none absolute top-16 right-6 hidden w-24 opacity-40 md:block" />
   <div class="mx-auto max-w-6xl px-5 lg:px-8">
     <div class="mx-auto max-w-2xl text-center" data-reveal>
-      <p class="font-heading text-sm font-semibold tracking-widest text-orange uppercase">Kelas per Jenjang</p>
+      <p class="font-heading text-sm font-semibold tracking-widest text-teal-dark uppercase">Kelas per Jenjang</p>
       <h2 class="mt-3 text-3xl font-bold text-ink sm:text-4xl">Kelas yang cocok untuk anak saya</h2>
       <p class="mt-4 text-ink/70">Pilih jenjang sekolah anak Anda untuk melihat kelas robotics yang sesuai.</p>
     </div>
@@ -26,7 +26,7 @@ const register = registerLink(site);
           aria-controls={`panel-${c.id}`}
           aria-selected={i === 0 ? 'true' : 'false'}
           tabindex={i === 0 ? 0 : -1}
-          class="rounded-[1.25rem] px-4 py-3 font-heading font-semibold text-teal transition hover:bg-white/70 aria-selected:bg-grad-teal aria-selected:text-white aria-selected:shadow-lg aria-selected:shadow-teal/30"
+          class="rounded-[1.25rem] px-4 py-3 font-heading font-semibold text-teal-dark transition hover:bg-white/70 aria-selected:bg-grad-teal-deep aria-selected:text-white aria-selected:shadow-lg aria-selected:shadow-teal/30"
         >
           {c.levelLabel}
         </button>
@@ -35,7 +35,7 @@ const register = registerLink(site);
 
     <div class="mt-8 space-y-6">
       {entryClasses.map((c) => (
-        <article
+        <div
           role="tabpanel"
           id={`panel-${c.id}`}
           aria-labelledby={`tab-${c.id}`}
@@ -43,10 +43,10 @@ const register = registerLink(site);
           class="grid gap-8 rounded-[2rem] bg-white p-7 shadow-xl shadow-teal/10 ring-1 ring-aqua md:grid-cols-[1.4fr_1fr] md:p-10"
         >
           <div>
-            <p class="inline-flex rounded-full bg-orange/10 px-3 py-1 text-sm font-semibold text-orange">{c.levelLabel}</p>
+            <p class="inline-flex rounded-full bg-orange px-3 py-1 text-sm font-semibold text-ink">{c.levelLabel}</p>
             <h3 class="mt-4 text-3xl font-bold text-ink">{c.name}</h3>
             <p class="mt-3 text-lg text-ink/75">{c.summary}</p>
-            <h4 class="mt-6 font-heading font-semibold text-teal">Yang akan dipelajari</h4>
+            <h4 class="mt-6 font-heading font-semibold text-teal-dark">Yang akan dipelajari</h4>
             <ul class="mt-3 space-y-2.5">
               {c.learn.map((l) => (
                 <li class="flex gap-3">
@@ -61,22 +61,24 @@ const register = registerLink(site);
               <Icon name="instagram" class="size-5" /> Tanya kelas ini via Instagram
             </CtaButton>
           </div>
-          <dl class="grid content-start gap-3 rounded-[1.5rem] bg-aqua/50 p-6">
-            <p class="flex items-center gap-2 font-heading font-semibold text-teal"><Icon name="robot" class="size-6" /> Perangkat & tools</p>
+          <div class="grid content-start gap-3 rounded-[1.5rem] bg-aqua/50 p-6">
+            <p class="flex items-center gap-2 font-heading font-semibold text-teal-dark"><Icon name="robot" class="size-6" /> Perangkat & tools</p>
+            <dl class="grid gap-3">
             <div class="rounded-2xl bg-white p-4">
-              <dt class="text-xs font-semibold tracking-wider text-ink/60 uppercase">Aplikasi</dt>
+              <dt class="text-xs font-semibold tracking-wider text-ink/75 uppercase">Aplikasi</dt>
               <dd class="mt-1 font-medium">{c.app}</dd>
             </div>
             <div class="rounded-2xl bg-white p-4">
-              <dt class="text-xs font-semibold tracking-wider text-ink/60 uppercase">Bahasa pemrograman</dt>
+              <dt class="text-xs font-semibold tracking-wider text-ink/75 uppercase">Bahasa pemrograman</dt>
               <dd class="mt-1 font-medium">{c.language}</dd>
             </div>
             <div class="rounded-2xl bg-white p-4">
-              <dt class="text-xs font-semibold tracking-wider text-ink/60 uppercase">Kontroler</dt>
+              <dt class="text-xs font-semibold tracking-wider text-ink/75 uppercase">Kontroler</dt>
               <dd class="mt-1 font-medium">{c.controller}</dd>
             </div>
-          </dl>
-        </article>
+            </dl>
+          </div>
+        </div>
       ))}
     </div>
   </div>

@@ -1,3 +1,4 @@
+import { test, expect } from 'vitest';
 import { modules, stages } from '../../src/data/curriculum';
 import { entryClasses } from '../../src/data/classes';
 import { programs } from '../../src/data/programs';

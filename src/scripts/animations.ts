@@ -10,8 +10,9 @@ export function initAnimations(): void {
   gsap.registerPlugin(ScrollTrigger);
   document.documentElement.classList.add('js-anim');
 
-  // Muncul saat di-scroll
+  // Muncul saat di-scroll (elemen yang sudah terlihat dilewati agar tidak berkedip)
   gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
     gsap.from(el, {
       opacity: 0,
       y: 28,
@@ -22,12 +23,19 @@ export function initAnimations(): void {
     });
   });
 
-  // Hero hidup
-  gsap.from('[data-anim="hero-text"] > *', { opacity: 0, y: 24, duration: 0.7, stagger: 0.08, ease: 'power2.out' });
-  gsap.to('[data-anim="hero-drone"]', { y: -14, rotate: -4, duration: 2.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-  gsap.to('[data-anim="hero-chip"]', { y: 10, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 0.4 });
-  gsap.to('[data-anim="hero-mascot"]', { rotate: -3, y: -6, transformOrigin: '50% 100%', duration: 1.8, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-  gsap.to('[data-anim="hero-wave"]', { xPercent: -2, duration: 6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  // Hero hidup — loop hanya berjalan saat hero terlihat
+  const loops = gsap.timeline({ paused: true });
+  loops
+    .to('[data-anim="hero-drone"]', { y: -14, rotate: -4, duration: 2.2, ease: 'sine.inOut', yoyo: true, repeat: -1 }, 0)
+    .to('[data-anim="hero-chip"]', { y: 10, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 }, 0.4)
+    .to('[data-anim="hero-mascot"]', { rotate: -3, y: -6, transformOrigin: '50% 100%', duration: 1.8, ease: 'sine.inOut', yoyo: true, repeat: -1 }, 0)
+    .to('[data-anim="hero-wave"]', { xPercent: -2, duration: 6, ease: 'sine.inOut', yoyo: true, repeat: -1 }, 0);
+  ScrollTrigger.create({
+    trigger: '#hero',
+    start: 'top bottom',
+    end: 'bottom top',
+    onToggle: (self) => (self.isActive ? loops.play() : loops.pause()),
+  });
 
   // Parallax kursor, hanya di perangkat dengan mouse
   const root = document.querySelector<HTMLElement>('[data-parallax-root]');
@@ -58,6 +66,7 @@ export function initAnimations(): void {
 
   // Angka menghitung naik
   gsap.utils.toArray<HTMLElement>('[data-count]').forEach((el) => {
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
     const target = Number(el.dataset.count);
     const counter = { v: 0 };
     gsap.to(counter, {

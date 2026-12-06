@@ -1,3 +1,4 @@
+import { test, expect } from 'vitest';
 import sharp from 'sharp';
 import { existsSync } from 'node:fs';
 

@@ -1,3 +1,4 @@
+import { test, expect } from 'vitest';
 import { chatLink, registerLink, contactItems, mapsDirectionsUrl, mapsEmbedUrl } from '../../src/lib/links';
 import type { SiteConfig } from '../../src/data/types';
 
