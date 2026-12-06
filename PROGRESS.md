@@ -47,6 +47,7 @@ Setiap task diselesaikan dengan urutan: tulis tes → bangun → tes lulus → c
 - [x] Task 10 · Tes lengkap, skor performa, screenshot desktop & HP, README
 
 ### Fase 5–6 — Review & rilis
+- [x] Revisi animasi dari review internal (kartu program, tab jenjang, jalur belajar, FAQ) + nomor WA
 - [ ] Review tampilan oleh owner KIRA
 - [x] Task 11 · Deploy ke Vercel — live di https://kira-academy-eight.vercel.app (tes e2e 60/60 lulus di situs live; Lighthouse HP: performa 82, aksesibilitas/best practices/SEO 100)
 
@@ -54,7 +55,7 @@ Setiap task diselesaikan dengan urutan: tulis tes → bangun → tes lulus → c
 
 | Item | Status | Dipakai di |
 |---|---|---|
-| Nomor WhatsApp admin | ⏳ belum ada (sementara → Instagram) | Tombol Chat Admin, Kontak |
+| Nomor WhatsApp admin | ✅ +62 812-9503-1000 (terpasang) | Tombol Chat Admin, Untuk Sekolah, Kontak |
 | Alamat email | ⏳ dikirim setelah info owner | Kontak, Footer |
 | Share link Google Maps (blok/nomor ruko) | ⏳ belum ada (sementara pakai pencarian alamat) | Peta & Petunjuk Arah |
 | Detail program Agentic AI | ⏳ ditanyakan ke owner | Kartu AI & Agentic AI |

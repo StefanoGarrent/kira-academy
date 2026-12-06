@@ -55,14 +55,23 @@ export function initAnimations(): void {
     });
   }
 
-  // Jalur belajar tergambar mengikuti scroll
-  gsap.utils.toArray<SVGPathElement>('[data-anim="path-line"]').forEach((path) => {
-    gsap.fromTo(
-      path,
-      { strokeDasharray: 1, strokeDashoffset: 1 },
-      { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '#jalur', start: 'top 70%', end: 'bottom 70%', scrub: 0.6 } },
-    );
-  });
+  // Jalur belajar: garis mengalir dari nomor 1 ke 5, tiap nomor menyala saat dicapai
+  const fills = gsap.utils.toArray<HTMLElement>('#jalur [data-path-fill]');
+  const dots = gsap.utils.toArray<HTMLElement>('#jalur [data-stage-dot]');
+  if (fills.length && dots.length) {
+    gsap.set(fills, { '--p': 0 });
+    const reach = (dot: HTMLElement) => {
+      dot.setAttribute('data-reached', '');
+      gsap.fromTo(dot, { scale: 1 }, { scale: 1.14, duration: 0.22, yoyo: true, repeat: 1, ease: 'power2.out' });
+    };
+    const flow = gsap.timeline({ paused: true });
+    flow.call(() => reach(dots[0]));
+    fills.forEach((fill, i) => {
+      flow.to(fill, { '--p': 1, duration: 0.6, ease: 'power1.inOut' }, '+=0.1');
+      flow.call(() => reach(dots[i + 1]));
+    });
+    ScrollTrigger.create({ trigger: '#jalur [data-stage]', start: 'top 75%', once: true, onEnter: () => flow.play() });
+  }
 
   // Angka menghitung naik
   gsap.utils.toArray<HTMLElement>('[data-count]').forEach((el) => {

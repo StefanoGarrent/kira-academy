@@ -8,7 +8,7 @@ import type { SiteConfig } from './types';
 export const site: SiteConfig = {
   name: 'KIRA Academy',
   instagram: { handle: '@kira_academy', url: 'https://www.instagram.com/kira_academy/' },
-  whatsapp: '', // TODO KIRA: nomor WhatsApp admin
+  whatsapp: '6281295031000', // WA admin (+62 812-9503-1000)
   email: '', // TODO KIRA: alamat email resmi
   registerUrl: 'https://www.instagram.com/kira_academy/',
   address:
