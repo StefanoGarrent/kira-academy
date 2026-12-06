@@ -30,7 +30,7 @@ Setiap task diselesaikan dengan urutan: tulis tes → bangun → tes lulus → c
 
 ### Fase 1 — Fondasi
 - [x] Task 1 · Siapkan proyek Astro + Tailwind + alat tes, warna & font brand
-- [ ] Task 2 · Data kontak & link dari satu tempat (Instagram sekarang, WA/LMS nanti)
+- [x] Task 2 · Data kontak & link dari satu tempat (Instagram sekarang, WA/LMS nanti)
 - [ ] Task 3 · Riset modul uKit / UGOT / LiteBee + data program, kelas, kurikulum, FAQ
 - [ ] Task 4 · Aset: logo, feed, ilustrasi sementara, ikon & elemen grafis
 
