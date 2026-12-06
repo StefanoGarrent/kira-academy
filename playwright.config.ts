@@ -9,7 +9,7 @@ export default defineConfig({
   use: { baseURL: externalBase ?? 'http://localhost:4399' },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },
-    { name: 'mobile', use: { ...devices['Pixel 7'] } },
+    { name: 'mobile', use: { ...devices['Pixel 7'], viewport: { width: 375, height: 667 } } },
   ],
   webServer: externalBase
     ? undefined
