@@ -1,0 +1,68 @@
+# Progres Landing Page KIRA Academy
+
+Terakhir diperbarui: 2026-12-07
+
+Dokumen terkait:
+- Desain: `docs/superpowers/specs/2026-12-07-kira-landing-page-design.md`
+- Rencana kerja: `docs/superpowers/plans/2026-12-07-kira-landing-page.md`
+
+## Alur pengerjaan
+
+```mermaid
+flowchart LR
+  A[0. Persiapan<br/>desain & rencana] --> B[1. Fondasi<br/>proyek, data, aset]
+  B --> C[2. Bangun halaman<br/>section demi section]
+  C --> D[3. Interaksi & animasi]
+  D --> E[4. QA<br/>desktop + HP]
+  E --> F[5. Review owner]
+  F --> G[6. Deploy Vercel]
+```
+
+Setiap task diselesaikan dengan urutan: tulis tes → bangun → tes lulus → commit → centang di sini.
+
+## Checklist
+
+### Fase 0 — Persiapan
+- [x] Analisis brand guideline, logo, feed Instagram, kurikulum
+- [x] Brainstorming kebutuhan & susunan halaman (Layout A)
+- [x] Dokumen desain disetujui
+- [ ] Rencana kerja disetujui
+
+### Fase 1 — Fondasi
+- [ ] Task 1 · Siapkan proyek Astro + Tailwind + alat tes, warna & font brand
+- [ ] Task 2 · Data kontak & link dari satu tempat (Instagram sekarang, WA/LMS nanti)
+- [ ] Task 3 · Riset modul uKit / UGOT / LiteBee + data program, kelas, kurikulum, FAQ
+- [ ] Task 4 · Aset: logo, feed, ilustrasi sementara, ikon & elemen grafis
+
+### Fase 2 — Bangun halaman
+- [ ] Task 5 · Navigasi, footer, tombol "Chat Admin" melayang
+- [ ] Task 6 · Hero, Kenapa KIRA, Program Unggulan
+- [ ] Task 7 · Pemilih jenjang "Kelas yang cocok untuk anak saya" + Jalur Belajar
+- [ ] Task 8 · Perangkat, Untuk Sekolah, Galeri, FAQ, Kontak & Peta
+
+### Fase 3 — Interaksi & animasi
+- [ ] Task 9 · Animasi hero, scroll, count-up; aman untuk HP & reduced motion
+
+### Fase 4 — QA
+- [ ] Task 10 · Tes lengkap, skor performa, screenshot desktop & HP, README
+
+### Fase 5–6 — Review & rilis
+- [ ] Review tampilan oleh owner KIRA
+- [ ] Task 11 · Deploy ke Vercel (pratinjau → produksi)
+
+## Menunggu dari KIRA
+
+| Item | Status | Dipakai di |
+|---|---|---|
+| Nomor WhatsApp admin | ⏳ belum ada (sementara → Instagram) | Tombol Chat Admin, Kontak |
+| Alamat email | ⏳ dikirim setelah info owner | Kontak, Footer |
+| Share link Google Maps (blok/nomor ruko) | ⏳ belum ada (sementara pakai pencarian alamat) | Peta & Petunjuk Arah |
+| Detail program Agentic AI | ⏳ ditanyakan ke owner | Kartu AI & Agentic AI |
+| Kurikulum Drone (LiteBee) & UGOT | ⏳ sedang disusun | Program & Perangkat |
+| File ilustrasi karakter & maskot asli | ⏳ (sementara dipotong dari guideline) | Hero, dekorasi |
+| Foto kegiatan asli | ⏳ opsional | Galeri, Hero |
+| Review deskripsi kelas & perangkat (draf hasil riset) | ⏳ setelah Task 3 | Pemilih jenjang, Perangkat |
+| Akun Vercel & domain | ⏳ saat Task 11 | Deploy |
+
+## Catatan
+- Semua link kontak/daftar diubah di satu file: `src/data/site.ts`.
