@@ -26,10 +26,10 @@ Setiap task diselesaikan dengan urutan: tulis tes → bangun → tes lulus → c
 - [x] Analisis brand guideline, logo, feed Instagram, kurikulum
 - [x] Brainstorming kebutuhan & susunan halaman (Layout A)
 - [x] Dokumen desain disetujui
-- [ ] Rencana kerja disetujui
+- [x] Rencana kerja disetujui
 
 ### Fase 1 — Fondasi
-- [ ] Task 1 · Siapkan proyek Astro + Tailwind + alat tes, warna & font brand
+- [x] Task 1 · Siapkan proyek Astro + Tailwind + alat tes, warna & font brand
 - [ ] Task 2 · Data kontak & link dari satu tempat (Instagram sekarang, WA/LMS nanti)
 - [ ] Task 3 · Riset modul uKit / UGOT / LiteBee + data program, kelas, kurikulum, FAQ
 - [ ] Task 4 · Aset: logo, feed, ilustrasi sementara, ikon & elemen grafis

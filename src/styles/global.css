@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-teal: #009b91;
+  --color-turquoise: #00bdaa;
+  --color-orange: #ff8a00;
+  --color-orange-soft: #ffb347;
+  --color-aqua: #ddf7f3;
+  --color-ink: #0b3b38;
+  --font-heading: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
+
+@utility bg-grad-teal {
+  background-image: linear-gradient(135deg, #009b91, #00bdaa);
+}
+@utility bg-grad-orange {
+  background-image: linear-gradient(135deg, #ffb347, #ff8a00);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
