@@ -1,0 +1,51 @@
+---
+import CtaButton from '../ui/CtaButton.astro';
+import Icon from '../ui/Icon.astro';
+import { site } from '../../data/site';
+import { contactItems, mapsDirectionsUrl, mapsEmbedUrl, registerLink } from '../../lib/links';
+const items = contactItems(site);
+const iconOf = { instagram: 'instagram', whatsapp: 'whatsapp', email: 'mail', address: 'pin' } as const;
+const pending = [!site.whatsapp && 'WhatsApp', !site.email && 'email'].filter(Boolean);
+---
+<section id="kontak" class="bg-white py-20 lg:py-28">
+  <div class="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-2 lg:px-8">
+    <div data-reveal>
+      <p class="font-heading text-sm font-semibold tracking-widest text-orange uppercase">Kontak & Lokasi</p>
+      <h2 class="mt-3 text-3xl font-bold text-ink sm:text-4xl">Yuk, mulai perjalanan belajar anak Anda</h2>
+      <p class="mt-4 text-ink/70">Kirim DM ke Instagram kami untuk info kelas, jadwal, dan pendaftaran.</p>
+      <ul class="mt-8 space-y-4">
+        {items.map((it) => (
+          <li>
+            <a href={it.href} target="_blank" rel="noopener noreferrer" class="flex items-start gap-4 rounded-3xl bg-aqua/50 p-5 transition hover:bg-aqua">
+              <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-grad-teal text-white">
+                <Icon name={iconOf[it.kind]} class="size-6" />
+              </span>
+              <span class="pt-0.5">
+                <span class="block text-xs font-semibold tracking-wider text-ink/60 uppercase">{it.kind === 'address' ? 'Alamat' : it.kind}</span>
+                <span class="font-medium text-ink">{it.label}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      {pending.length > 0 && <p class="mt-4 text-sm text-ink/60">Kontak {pending.join(' & ')} segera tersedia.</p>}
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <CtaButton href={registerLink(site)} external cta="kontak-instagram">
+          <Icon name="instagram" class="size-5" /> DM kami di Instagram
+        </CtaButton>
+        <CtaButton href={mapsDirectionsUrl(site)} external cta="kontak-arah" variant="secondary">
+          <Icon name="pin" class="size-5" /> Petunjuk Arah
+        </CtaButton>
+      </div>
+    </div>
+    <div class="min-h-80 overflow-hidden rounded-[2rem] shadow-xl ring-1 ring-aqua" data-reveal>
+      <iframe
+        title="Peta lokasi KIRA Academy, Kalideres, Jakarta Barat"
+        src={mapsEmbedUrl(site)}
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        class="h-full min-h-80 w-full border-0"
+      ></iframe>
+    </div>
+  </div>
+</section>

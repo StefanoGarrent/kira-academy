@@ -38,7 +38,7 @@ Setiap task diselesaikan dengan urutan: tulis tes → bangun → tes lulus → c
 - [x] Task 5 · Navigasi, footer, tombol "Chat Admin" melayang
 - [x] Task 6 · Hero, Kenapa KIRA, Program Unggulan
 - [x] Task 7 · Pemilih jenjang "Kelas yang cocok untuk anak saya" + Jalur Belajar
-- [ ] Task 8 · Perangkat, Untuk Sekolah, Galeri, FAQ, Kontak & Peta
+- [x] Task 8 · Perangkat, Untuk Sekolah, Galeri, FAQ, Kontak & Peta
 
 ### Fase 3 — Interaksi & animasi
 - [ ] Task 9 · Animasi hero, scroll, count-up; aman untuk HP & reduced motion
