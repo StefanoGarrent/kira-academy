@@ -48,7 +48,7 @@ Setiap task diselesaikan dengan urutan: tulis tes → bangun → tes lulus → c
 
 ### Fase 5–6 — Review & rilis
 - [ ] Review tampilan oleh owner KIRA
-- [ ] Task 11 · Deploy ke Vercel (pratinjau → produksi)
+- [x] Task 11 · Deploy ke Vercel — live di https://kira-academy-eight.vercel.app (tes e2e 60/60 lulus di situs live; Lighthouse HP: performa 82, aksesibilitas/best practices/SEO 100)
 
 ## Menunggu dari KIRA
 
@@ -62,7 +62,7 @@ Setiap task diselesaikan dengan urutan: tulis tes → bangun → tes lulus → c
 | File ilustrasi karakter & maskot asli | ⏳ (sementara dipotong dari guideline) | Hero, dekorasi |
 | Foto kegiatan asli | ⏳ opsional | Galeri, Hero |
 | Review deskripsi kelas & perangkat (draf hasil riset, lihat docs/research/deskripsi-kelas-perangkat.md) | ⏳ siap direview | Pemilih jenjang, Perangkat |
-| Akun Vercel & domain | ⏳ saat Task 11 | Deploy |
+| Domain sendiri (mis. kiraacademy.id) | ⏳ belum ada (sementara *.vercel.app) | Deploy |
 
 ## Catatan
 - Semua link kontak/daftar diubah di satu file: `src/data/site.ts`.
