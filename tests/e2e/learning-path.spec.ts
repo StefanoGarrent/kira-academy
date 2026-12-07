@@ -70,3 +70,14 @@ test('daftar 17 modul terbuka & tertutup dengan animasi', async ({ page }) => {
   expect((await heightAnimations(page, 'collapse'))[1]).toBeGreaterThanOrEqual(300);
   await expect.poll(() => details.evaluate((e) => (e as HTMLDetailsElement).open)).toBe(false);
 });
+
+test('kartu jalur belajar 1–5 berukuran sama', async ({ page }) => {
+  await page.goto('/');
+  const cards = page.locator('#jalur [data-stage-card]');
+  await expect(cards).toHaveCount(5);
+  const boxes = await cards.evaluateAll((els) => (els as HTMLElement[]).map((e) => ({ w: e.offsetWidth, h: e.offsetHeight })));
+  for (const b of boxes) {
+    expect(Math.abs(b.w - boxes[0].w), `lebar beda: ${JSON.stringify(boxes)}`).toBeLessThanOrEqual(1);
+    expect(Math.abs(b.h - boxes[0].h), `tinggi beda: ${JSON.stringify(boxes)}`).toBeLessThanOrEqual(1);
+  }
+});

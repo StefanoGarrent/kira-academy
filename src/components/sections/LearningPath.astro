@@ -10,7 +10,7 @@ import { modules, stages } from '../../data/curriculum';
     </div>
 
     <div class="relative mt-14">
-      <ol class="relative grid gap-6 lg:grid-cols-5">
+      <ol class="relative grid auto-rows-fr gap-6 lg:grid-cols-5">
         {stages.map((s, i) => (
           <li data-stage={s.id} class="relative flex gap-5 lg:flex-col lg:items-center lg:text-center" data-reveal>
             {i < stages.length - 1 && (
@@ -28,7 +28,7 @@ import { modules, stages } from '../../data/curriculum';
             >
               {i + 1}
             </span>
-            <div class="rounded-3xl bg-white/10 p-5 backdrop-blur-sm ring-1 ring-white/20 lg:w-full">
+            <div data-stage-card class="flex flex-1 flex-col justify-center rounded-3xl bg-white/10 p-5 backdrop-blur-sm ring-1 ring-white/20 lg:w-full">
               <h3 class="text-lg font-semibold">{s.title}</h3>
               <p class="mt-1 text-sm text-white/80">{s.tools}</p>
               <p class="mt-2 text-xs font-semibold text-white">{s.moduleOrders.length} modul</p>
