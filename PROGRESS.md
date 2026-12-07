@@ -57,7 +57,7 @@ Setiap task diselesaikan dengan urutan: tulis tes → bangun → tes lulus → c
 |---|---|---|
 | Nomor WhatsApp admin | ✅ +62 812-9503-1000 (terpasang) | Tombol Chat Admin, Untuk Sekolah, Kontak |
 | Alamat email | ✅ admisikira@gmail.com (terpasang) | Kontak |
-| Alamat lengkap (No.15 Blok 5B) | ✅ terpasang; share link Google Maps opsional | Kontak, Peta, Footer, FAQ |
+| Alamat lengkap (No.15a Blok 5B, RT.8/RW.12) + link Google Maps | ✅ terpasang | Kontak, Peta, Petunjuk Arah, Footer, FAQ |
 | Detail program Agentic AI | ⏳ ditanyakan ke owner | Kartu AI & Agentic AI |
 | Kurikulum Drone (LiteBee) & UGOT | ⏳ sedang disusun | Program & Perangkat |
 | File ilustrasi karakter & maskot asli | ⏳ (sementara dipotong dari guideline) | Hero, dekorasi |
