@@ -51,3 +51,9 @@ test('peta jatuh ke pencarian alamat bila belum ada link resmi', () => {
   expect(mapsEmbedUrl(base)).toBe('https://www.google.com/maps?q=' + encodeURIComponent(base.address) + '&output=embed');
   expect(mapsDirectionsUrl({ ...base, mapsPlaceUrl: 'https://maps.app.goo.gl/abc' })).toBe('https://maps.app.goo.gl/abc');
 });
+
+test('peta tersemat memakai koordinat tepat bila ada', () => {
+  expect(mapsEmbedUrl({ ...base, mapsCoords: '-6.148316,106.708004' })).toBe(
+    'https://www.google.com/maps?q=-6.148316,106.708004&z=17&output=embed',
+  );
+});

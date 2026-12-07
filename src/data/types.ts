@@ -12,6 +12,8 @@ export interface SiteConfig {
   address: string;
   /** '' sampai share link Google Maps resmi ada */
   mapsPlaceUrl: string;
+  /** Opsional: 'lat,lng' titik ruko untuk peta tersemat (lebih tepat dari pencarian teks alamat) */
+  mapsCoords?: string;
 }
 
 export type Availability = 'available' | 'coming-soon';

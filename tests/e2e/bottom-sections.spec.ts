@@ -3,7 +3,7 @@ import { recordAnimations, heightAnimations } from './helpers/anim-log';
 
 const IG = 'https://www.instagram.com/kira_academy/';
 const ADDRESS =
-  'Ruko Daan Mogot Baru, Jl. Bedugul No.15 Blok 5B, Kalideres, Kec. Kalideres, Kota Jakarta Barat, Daerah Khusus Ibukota Jakarta 11840';
+  'Ruko Daan Mogot Baru, Jl. Bedugul No.15a Blok 5B, RT.8/RW.12, Kalideres, Kota Jakarta Barat, Daerah Khusus Ibukota Jakarta 11840';
 
 test('perangkat: 4 kartu, 3 segera hadir', async ({ page }) => {
   await page.goto('/');
@@ -53,10 +53,8 @@ test('kontak: alamat, peta lazy, petunjuk arah, WhatsApp & email', async ({ page
   await expect(k).toContainText(ADDRESS);
   const map = k.locator('iframe[src*="google.com/maps"]');
   await expect(map).toHaveAttribute('loading', 'lazy');
-  await expect(page.locator('[data-cta="kontak-arah"]')).toHaveAttribute(
-    'href',
-    'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(ADDRESS),
-  );
+  await expect(page.locator('[data-cta="kontak-arah"]')).toHaveAttribute('href', 'https://maps.app.goo.gl/isP6mHfPRoXkJAxd9');
+  await expect(page.locator('#faq')).toContainText('Jl. Bedugul No.15a Blok 5B');
   const mail = k.locator('a[href="mailto:admisikira@gmail.com"]');
   await expect(mail).toHaveCount(1);
   await expect(mail).toContainText('admisikira@gmail.com');
@@ -87,4 +85,9 @@ test('FAQ: jawaban membuka & menutup dengan animasi, bukan seketika', async ({ p
   await expect.poll(() => heightAnimations(page, id)).toHaveLength(2);
   expect((await heightAnimations(page, id))[1], 'animasi tutup terlalu singkat').toBeGreaterThanOrEqual(300);
   await expect(panel).toBeHidden();
+});
+
+test('peta lokasi menunjuk koordinat ruko', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#kontak iframe')).toHaveAttribute('src', 'https://www.google.com/maps?q=-6.148316,106.708004&z=17&output=embed');
 });

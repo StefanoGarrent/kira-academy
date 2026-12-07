@@ -22,6 +22,7 @@ export function mapsDirectionsUrl(cfg: SiteConfig): string {
 }
 
 export function mapsEmbedUrl(cfg: SiteConfig): string {
+  if (cfg.mapsCoords) return `https://www.google.com/maps?q=${cfg.mapsCoords.replace(/\s/g, '')}&z=17&output=embed`;
   return `https://www.google.com/maps?q=${encodeURIComponent(cfg.address)}&output=embed`;
 }
 

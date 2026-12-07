@@ -12,6 +12,7 @@ export const site: SiteConfig = {
   email: 'admisikira@gmail.com',
   registerUrl: 'https://www.instagram.com/kira_academy/',
   address:
-    'Ruko Daan Mogot Baru, Jl. Bedugul No.15 Blok 5B, Kalideres, Kec. Kalideres, Kota Jakarta Barat, Daerah Khusus Ibukota Jakarta 11840',
-  mapsPlaceUrl: '', // TODO KIRA: share link Google Maps lokasi ruko
+    'Ruko Daan Mogot Baru, Jl. Bedugul No.15a Blok 5B, RT.8/RW.12, Kalideres, Kota Jakarta Barat, Daerah Khusus Ibukota Jakarta 11840',
+  mapsPlaceUrl: 'https://maps.app.goo.gl/isP6mHfPRoXkJAxd9', // tombol Petunjuk Arah
+  mapsCoords: '-6.148316,106.708004', // titik ruko dari link Google Maps di atas (untuk peta tersemat)
 };
