@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { recordAnimations, heightAnimations } from './helpers/anim-log';
 
 const centers = (page: import('@playwright/test').Page) =>
   page.locator('#jalur [data-stage-dot]').evaluateAll((els) =>
@@ -53,19 +54,19 @@ test('warna garis mengalir berurutan dari 1 ke 5', async ({ page }) => {
 });
 
 test('daftar 17 modul terbuka & tertutup dengan animasi', async ({ page }) => {
+  await recordAnimations(page);
   await page.goto('/');
   const details = page.locator('#jalur details');
   const body = details.locator('[data-collapse]');
   await details.locator('summary').scrollIntoViewIfNeeded();
   await details.locator('summary').click();
-  const opening = await body.evaluate((e) => ({ anims: e.getAnimations().length, h: e.getBoundingClientRect().height, full: e.scrollHeight }));
-  expect(opening.anims, 'tidak ada animasi buka').toBeGreaterThan(0);
-  expect(opening.h, 'langsung terbuka penuh').toBeLessThan(opening.full);
+  await expect.poll(() => heightAnimations(page, 'collapse')).toHaveLength(1);
+  expect((await heightAnimations(page, 'collapse'))[0]).toBeGreaterThanOrEqual(300);
   await expect.poll(() => body.evaluate((e) => e.getAnimations({ subtree: true }).length)).toBe(0);
   const settled = await body.evaluate((e) => ({ h: e.getBoundingClientRect().height, sh: e.scrollHeight }));
   expect(Math.abs(settled.h - settled.sh)).toBeLessThanOrEqual(1);
   await details.locator('summary').click();
-  expect(await body.evaluate((e) => e.getAnimations().length), 'tidak ada animasi tutup').toBeGreaterThan(0);
-  await expect(details).toHaveAttribute('open', '');
+  await expect.poll(() => heightAnimations(page, 'collapse')).toHaveLength(2);
+  expect((await heightAnimations(page, 'collapse'))[1]).toBeGreaterThanOrEqual(300);
   await expect.poll(() => details.evaluate((e) => (e as HTMLDetailsElement).open)).toBe(false);
 });

@@ -1,8 +1,9 @@
 import { test, expect } from '@playwright/test';
+import { recordAnimations, heightAnimations } from './helpers/anim-log';
 
 const IG = 'https://www.instagram.com/kira_academy/';
 const ADDRESS =
-  'Ruko Daan Mogot Baru, Jl. Bedugul, Kalideres, Kec. Kalideres, Kota Jakarta Barat, Daerah Khusus Ibukota Jakarta 11840';
+  'Ruko Daan Mogot Baru, Jl. Bedugul No.15 Blok 5B, Kalideres, Kec. Kalideres, Kota Jakarta Barat, Daerah Khusus Ibukota Jakarta 11840';
 
 test('perangkat: 4 kartu, 3 segera hadir', async ({ page }) => {
   await page.goto('/');
@@ -46,7 +47,7 @@ test('FAQ: 6 pertanyaan, buka-tutup dengan keyboard', async ({ page }) => {
   await expect(first).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('kontak: alamat, peta lazy, petunjuk arah, WhatsApp, tanpa email kosong', async ({ page }) => {
+test('kontak: alamat, peta lazy, petunjuk arah, WhatsApp & email', async ({ page }) => {
   await page.goto('/');
   const k = page.locator('#kontak');
   await expect(k).toContainText(ADDRESS);
@@ -56,7 +57,11 @@ test('kontak: alamat, peta lazy, petunjuk arah, WhatsApp, tanpa email kosong', a
     'href',
     'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(ADDRESS),
   );
-  await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
+  const mail = k.locator('a[href="mailto:admisikira@gmail.com"]');
+  await expect(mail).toHaveCount(1);
+  await expect(mail).toContainText('admisikira@gmail.com');
+  await expect(mail, 'mailto tidak boleh membuka tab kosong').not.toHaveAttribute('target', '_blank');
+  await expect(k).not.toContainText('segera tersedia');
   const wa = k.locator('a[href="https://wa.me/6281295031000"]');
   await expect(wa).toHaveCount(1);
   await expect(wa).toContainText('+6281295031000');
@@ -64,21 +69,22 @@ test('kontak: alamat, peta lazy, petunjuk arah, WhatsApp, tanpa email kosong', a
 });
 
 test('FAQ: jawaban membuka & menutup dengan animasi, bukan seketika', async ({ page }) => {
+  await recordAnimations(page);
   await page.goto('/');
   const btn = page.locator('#faq [aria-controls]').nth(1);
-  const panel = page.locator('#' + (await btn.getAttribute('aria-controls')));
+  const id = (await btn.getAttribute('aria-controls'))!;
+  const panel = page.locator('#' + id);
   await btn.scrollIntoViewIfNeeded();
   await btn.click();
-  const opening = await panel.evaluate((e) => ({ anims: e.getAnimations().length, h: e.getBoundingClientRect().height, full: e.scrollHeight }));
-  expect(opening.anims, 'tidak ada animasi buka').toBeGreaterThan(0);
-  expect(opening.h, 'langsung terbuka penuh').toBeLessThan(opening.full);
+  await expect(panel).toBeVisible();
+  await expect.poll(() => heightAnimations(page, id)).toHaveLength(1);
+  expect((await heightAnimations(page, id))[0], 'animasi buka terlalu singkat').toBeGreaterThanOrEqual(300);
   await expect.poll(() => panel.evaluate((e) => e.getAnimations({ subtree: true }).length)).toBe(0);
   const settled = await panel.evaluate((e) => ({ h: e.getBoundingClientRect().height, sh: e.scrollHeight }));
   expect(Math.abs(settled.h - settled.sh)).toBeLessThanOrEqual(1);
   await btn.click();
   await expect(btn).toHaveAttribute('aria-expanded', 'false');
-  const closing = await panel.evaluate((e) => ({ anims: e.getAnimations().length, hidden: e.hidden }));
-  expect(closing.hidden, 'langsung tertutup').toBe(false);
-  expect(closing.anims, 'tidak ada animasi tutup').toBeGreaterThan(0);
+  await expect.poll(() => heightAnimations(page, id)).toHaveLength(2);
+  expect((await heightAnimations(page, id))[1], 'animasi tutup terlalu singkat').toBeGreaterThanOrEqual(300);
   await expect(panel).toBeHidden();
 });
