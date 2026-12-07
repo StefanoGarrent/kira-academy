@@ -9,10 +9,12 @@ const { variant, class: cls = '', ...rest } = Astro.props;
 ---
 {
   variant === 'wave-bottom' && (
-    <svg {...rest} class={cls} viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 90c240-60 480-60 720 0s480 60 720 0v70H0z" fill="#00BDAA" opacity=".35" />
-      <path d="M0 110c260-50 520-40 760 10s440 40 680-10v50H0z" fill="#FF8A00" />
-      <path d="M0 130c240-40 500-30 740 5s460 30 700-5v30H0z" fill="#009B91" />
+    <svg {...rest} class={cls} viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+      <!-- Pita pemisah: tiga garis warna brand yang bergelombang, di bawahnya putih menyambung ke section berikutnya -->
+      <path d="M0 70C240 22 480 22 720 70S1200 118 1440 70V200H0z" fill="#00BDAA" opacity=".35" />
+      <path d="M0 86C240 38 480 38 720 86S1200 134 1440 86V200H0z" fill="#FF8A00" />
+      <path d="M0 102C240 54 480 54 720 102S1200 150 1440 102V200H0z" fill="#009B91" />
+      <path d="M0 120C240 72 480 72 720 120S1200 168 1440 120V200H0z" fill="#ffffff" />
     </svg>
   )
 }

@@ -8,9 +8,9 @@ import Decor from '../ui/Decor.astro';
 import { site } from '../../data/site';
 import { registerLink } from '../../lib/links';
 ---
-<section id="hero" class="relative overflow-hidden bg-gradient-to-b from-white via-white to-aqua/60 pb-28 lg:pb-36">
+<section id="hero" class="relative overflow-hidden bg-gradient-to-b from-white via-white to-aqua/60 pb-32 lg:pb-44">
   <Decor variant="dots" class="pointer-events-none absolute top-24 left-4 hidden w-28 opacity-40 lg:block" />
-  <div class="mx-auto grid max-w-7xl items-center gap-24 px-5 pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:px-8 lg:pt-20">
+  <div class="mx-auto grid max-w-7xl items-center gap-6 px-5 pt-8 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:px-8 lg:pt-20">
     <div class="order-2 lg:order-1" data-anim="hero-text">
       <p class="inline-flex items-center gap-2 rounded-full bg-aqua px-4 py-1.5 text-sm font-medium text-teal-dark">
         <Icon name="pin" class="size-4" /> Kalideres, Jakarta Barat
@@ -37,36 +37,41 @@ import { registerLink } from '../../lib/links';
       <p class="mt-6 font-heading text-lg font-semibold text-teal-dark italic">Learn Today, Create Tomorrow.</p>
     </div>
 
-    <div class="relative order-1 mx-auto w-[88%] max-w-xl sm:w-full lg:order-2" data-parallax-root>
-      <Decor variant="blob-teal" class="absolute -top-6 -right-8 w-56 opacity-90 sm:w-72" />
-      <Decor variant="blob-orange" class="absolute -bottom-10 -left-6 w-36 opacity-90 sm:w-44" />
-      <div class="relative rounded-[2rem] bg-white p-3 shadow-2xl shadow-teal/20 ring-1 ring-aqua" data-parallax="0.4">
-        <Image
-          src={characters}
-          alt="Ilustrasi anak-anak KIRA Academy merakit robot, menerbangkan drone, dan belajar AI"
-          class="w-full rounded-[1.5rem] bg-aqua/40"
-          loading="eager"
-          fetchpriority="high"
-        />
+    <div class="relative order-1 mx-auto w-full max-w-xl pt-24 pb-28 sm:pt-28 sm:pb-40 lg:order-2" data-parallax-root>
+      <div class="relative mx-auto w-[86%] sm:w-full">
+        <Decor variant="blob-teal" class="absolute -top-6 -right-8 w-56 opacity-90 sm:w-72" />
+        <Decor variant="blob-orange" class="absolute -bottom-10 -left-6 w-36 opacity-90 sm:w-44" />
+        <div class="relative rounded-[2rem] bg-white p-3 shadow-2xl shadow-teal/20 ring-1 ring-aqua" data-hero-card data-parallax="0.4">
+          <Image
+            src={characters}
+            alt="Ilustrasi anak-anak KIRA Academy merakit robot, menerbangkan drone, dan belajar AI"
+            class="w-full rounded-[1.5rem] bg-aqua/40"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
       </div>
-      <div class="absolute -bottom-14 left-2 w-28 sm:-bottom-16 sm:w-36" data-anim="hero-mascot" data-parallax="1">
-        <Image src={mascot} alt="" class="w-full rounded-[2rem] shadow-xl ring-4 ring-white" />
+      <!-- Ikon melayang di sekitar gambar (tidak menutupinya). Bisa di-drag, kembali halus saat dilepas. -->
+      <div data-bubble="drone" aria-hidden="true" class="absolute top-2 left-[6%] z-20 cursor-grab touch-none transition-[scale] duration-300 select-none data-[dragging]:scale-110 data-[dragging]:cursor-grabbing sm:top-3" data-parallax="1.4">
+        <div class="grid size-16 place-items-center rounded-2xl bg-white text-teal-dark shadow-xl ring-1 ring-aqua sm:size-20" data-anim="hero-drone">
+          <Icon name="drone" class="size-9 sm:size-11" />
+        </div>
       </div>
-      <div
-        class="absolute -top-8 left-6 grid size-16 place-items-center rounded-2xl bg-white text-teal-dark shadow-xl ring-1 ring-aqua sm:size-20"
-        data-anim="hero-drone"
-        data-parallax="1.4"
-      >
-        <Icon name="drone" class="size-9 sm:size-11" />
+      <div data-bubble="ai" aria-hidden="true" class="absolute top-5 right-[8%] z-20 cursor-grab touch-none transition-[scale] duration-300 select-none data-[dragging]:scale-110 data-[dragging]:cursor-grabbing sm:top-7" data-parallax="0.8">
+        <div class="grid size-14 place-items-center rounded-2xl bg-grad-orange text-white shadow-xl sm:size-16" data-anim="hero-chip">
+          <Icon name="ai" class="size-7 sm:size-8" />
+        </div>
       </div>
-      <div
-        class="absolute -right-2 bottom-6 grid size-14 place-items-center rounded-2xl bg-grad-orange text-white shadow-xl sm:size-16"
-        data-anim="hero-chip"
-        data-parallax="0.8"
-      >
-        <Icon name="ai" class="size-7 sm:size-8" />
+      <div data-bubble="mascot" aria-hidden="true" class="absolute right-[10%] bottom-1 z-20 w-24 cursor-grab touch-none transition-[scale] duration-300 select-none data-[dragging]:scale-110 data-[dragging]:cursor-grabbing sm:w-28" data-parallax="1">
+        <div data-anim="hero-mascot">
+          <Image src={mascot} alt="" draggable="false" class="pointer-events-none w-full rounded-[2rem] shadow-xl ring-4 ring-white" />
+        </div>
       </div>
     </div>
   </div>
-  <Decor variant="wave-bottom" class="absolute bottom-0 left-0 h-20 w-full lg:h-28" data-anim="hero-wave" />
+  <Decor variant="wave-bottom" class="pointer-events-none absolute bottom-0 -left-[3%] h-24 w-[106%] lg:h-36" data-anim="hero-wave" />
 </section>
+<script>
+  import { initDragBubbles } from '../../scripts/drag-spring';
+  initDragBubbles(document.getElementById('hero'));
+</script>
