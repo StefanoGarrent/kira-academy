@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path(.*)",
+      "has": [{ "type": "host", "value": "kira-academy-eight.vercel.app" }],
+      "destination": "https://academykira.com/:path",
+      "permanent": true
+    }
+  ]
+}

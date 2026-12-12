@@ -29,3 +29,17 @@ test('di PR: login FTP dites dalam mode dry-run (tanpa upload)', () => {
   expect(wf).not.toContain("if: github.event_name != 'pull_request'");
   expect(wf).toContain("dry-run: ${{ github.event_name == 'pull_request' }}");
 });
+
+test('vercel.json: domain Vercel lama dialihkan permanen ke academykira.com (preview tetap jalan)', () => {
+  const p = 'vercel.json';
+  expect(existsSync(new URL(`../../${p}`, import.meta.url))).toBe(true);
+  const cfg = JSON.parse(read(p));
+  expect(cfg.redirects).toEqual([
+    {
+      source: '/:path(.*)',
+      has: [{ type: 'host', value: 'kira-academy-eight.vercel.app' }],
+      destination: 'https://academykira.com/:path',
+      permanent: true,
+    },
+  ]);
+});
