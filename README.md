@@ -64,3 +64,6 @@ Secrets repo yang dipakai: `FTP_SERVER` (`ftp.academykira.com`), `FTP_USERNAME`
 
 `public/.htaccess` mengalihkan `www.` dan `http://` ke `https://academykira.com`.
 Sitemap (`/sitemap-index.xml`) dan `robots.txt` dibuat otomatis untuk Google Search Console.
+
+Vercel tidak lagi menjadi situs utama: `vercel.json` mengalihkan (308) `kira-academy-eight.vercel.app`
+ke `https://academykira.com`. Preview PR di Vercel tetap berfungsi untuk review sebelum merge.
