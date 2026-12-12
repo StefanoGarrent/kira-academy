@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: deploy-rumahweb-${{ github.ref }}
+  group: deploy-rumahweb
   cancel-in-progress: false
 
 jobs:
@@ -38,7 +38,6 @@ jobs:
 
   deploy:
     needs: test
-    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -54,3 +53,5 @@ jobs:
           protocol: ftps
           local-dir: ./dist/
           server-dir: ./
+          # Di PR hanya login & bandingkan file (tanpa upload); upload sungguhan hanya dari main.
+          dry-run: ${{ github.event_name == 'pull_request' }}

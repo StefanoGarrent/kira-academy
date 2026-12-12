@@ -22,3 +22,9 @@ test('workflow deploy: tes dulu, lalu upload dist ke Rumahweb via FTPS', () => {
   for (const s of ['FTP_SERVER', 'FTP_USERNAME', 'FTP_PASSWORD']) expect(wf).toContain(`secrets.${s}`);
   expect(wf).toMatch(/needs:\s*test/);
 });
+
+test('di PR: login FTP dites dalam mode dry-run (tanpa upload)', () => {
+  const wf = read('.github/workflows/deploy.yml');
+  expect(wf).not.toContain("if: github.event_name != 'pull_request'");
+  expect(wf).toContain("dry-run: ${{ github.event_name == 'pull_request' }}");
+});
