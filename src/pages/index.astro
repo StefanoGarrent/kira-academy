@@ -14,12 +14,18 @@ import Contact from '../components/sections/Contact.astro';
 import Footer from '../components/sections/Footer.astro';
 import FloatingChat from '../components/sections/FloatingChat.astro';
 import ogImage from '../assets/feed/feed-01.png';
+import logo from '../assets/brand/logo-horizontal.png';
+import { site } from '../data/site';
+import { organizationJsonLd } from '../lib/seo';
 
-const title = 'KIRA Academy — Belajar Robotics, Drone & AI di Jakarta Barat';
+const title = 'Kursus Robotik, Coding & AI Anak di Jakarta Barat | KIRA Academy';
 const description =
-  'Pusat pembelajaran teknologi untuk anak dan remaja SD, SMP, SMA di Kalideres, Jakarta Barat. Belajar Robotics, Drone & AI lewat praktik dan proyek.';
+  'Kursus robotik & coding anak SD–SMA di Kalideres, Jakarta Barat. Belajar Robotics, Drone & AI lewat praktik dengan uKit, Arduino & Python. Ada ekstrakurikuler sekolah.';
+const abs = (path: string) => new URL(path, Astro.site).toString();
+const jsonLd = organizationJsonLd(site, { url: abs('/'), logo: abs(logo.src), image: abs(ogImage.src) });
 ---
 <BaseLayout title={title} description={description} ogImage={ogImage.src}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <Nav />
   <main id="top">
     <Hero />

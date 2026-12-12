@@ -11,6 +11,13 @@ const base: SiteConfig = {
   address:
     'Ruko Daan Mogot Baru, Jl. Bedugul, Kalideres, Kec. Kalideres, Kota Jakarta Barat, Daerah Khusus Ibukota Jakarta 11840',
   mapsPlaceUrl: '',
+  postalAddress: {
+    streetAddress: 'Ruko Daan Mogot Baru, Jl. Bedugul',
+    addressLocality: 'Kalideres, Jakarta Barat',
+    addressRegion: 'DKI Jakarta',
+    postalCode: '11840',
+    addressCountry: 'ID',
+  },
 };
 
 test('tanpa WA, chat diarahkan ke Instagram', () => {
