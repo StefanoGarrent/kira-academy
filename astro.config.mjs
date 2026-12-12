@@ -1,9 +1,11 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
+import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://kiraacademy.id',
+  site: 'https://academykira.com',
+  integrations: [sitemap()],
   vite: { plugins: [tailwindcss()] },
 });
