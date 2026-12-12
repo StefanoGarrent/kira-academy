@@ -1,0 +1,10 @@
+# Rumahweb (LiteSpeed): satu alamat resmi https://academykira.com
+RewriteEngine On
+
+# www -> tanpa www
+RewriteCond %{HTTP_HOST} ^www\.academykira\.com$ [NC]
+RewriteRule ^(.*)$ https://academykira.com/$1 [R=301,L]
+
+# http -> https
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://academykira.com/$1 [R=301,L]

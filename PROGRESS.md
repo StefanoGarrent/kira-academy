@@ -63,7 +63,7 @@ Setiap task diselesaikan dengan urutan: tulis tes → bangun → tes lulus → c
 | File ilustrasi karakter & maskot asli | ⏳ (sementara dipotong dari guideline) | Hero, dekorasi |
 | Foto kegiatan asli | ⏳ opsional | Galeri, Hero |
 | Review deskripsi kelas & perangkat (draf hasil riset, lihat docs/research/deskripsi-kelas-perangkat.md) | ⏳ siap direview | Pemilih jenjang, Perangkat |
-| Domain sendiri (mis. kiraacademy.id) | ⏳ belum ada (sementara *.vercel.app) | Deploy |
+| Domain sendiri | ✅ academykira.com (Rumahweb, deploy otomatis via GitHub Actions + FTPS) | Deploy |
 
 ## Catatan
 - Semua link kontak/daftar diubah di satu file: `src/data/site.ts`.

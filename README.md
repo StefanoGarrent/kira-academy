@@ -52,5 +52,15 @@ npm run test:e2e   # tes tampilan desktop 1440px & HP (Playwright), termasuk aks
 
 ## Deploy
 
-Situs statis (output `dist/`). Rekomendasi: Vercel — impor repo GitHub, framework **Astro**,
-build `npm run build`, output `dist`. Bisa juga Netlify atau hosting biasa (upload isi `dist/`).
+Situs live: **https://academykira.com** (hosting Rumahweb, panel DirectAdmin).
+
+Deploy otomatis lewat GitHub Actions (`.github/workflows/deploy.yml`): setiap merge ke `main`
+→ tes unit, cek tipe, build, tes e2e → isi `dist/` di-upload ke `public_html` via FTPS.
+Kalau ada tes yang gagal, situs **tidak** diubah. Bisa juga dijalankan manual dari tab
+**Actions → Deploy ke Rumahweb → Run workflow**.
+
+Secrets repo yang dipakai: `FTP_SERVER` (`ftp.academykira.com`), `FTP_USERNAME`
+(`deploy@academykira.com`, hanya akses `public_html`), `FTP_PASSWORD`.
+
+`public/.htaccess` mengalihkan `www.` dan `http://` ke `https://academykira.com`.
+Sitemap (`/sitemap-index.xml`) dan `robots.txt` dibuat otomatis untuk Google Search Console.
