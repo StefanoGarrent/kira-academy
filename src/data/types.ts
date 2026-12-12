@@ -14,6 +14,14 @@ export interface SiteConfig {
   mapsPlaceUrl: string;
   /** Opsional: 'lat,lng' titik ruko untuk peta tersemat (lebih tepat dari pencarian teks alamat) */
   mapsCoords?: string;
+  /** Alamat terpecah untuk data terstruktur Google (schema.org). Harus sama dengan `address`. */
+  postalAddress: {
+    streetAddress: string;
+    addressLocality: string;
+    addressRegion: string;
+    postalCode: string;
+    addressCountry: string;
+  };
 }
 
 export type Availability = 'available' | 'coming-soon';
