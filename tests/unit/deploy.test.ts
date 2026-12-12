@@ -1,3 +1,4 @@
+import { test, expect } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
 
 const read = (p: string) => readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8');
