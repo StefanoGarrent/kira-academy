@@ -31,10 +31,10 @@ test('panel SMA memuat perangkat & CTA', async ({ page }) => {
   await page.goto('/');
   await page.locator('[data-level="sma"]').click();
   for (const t of ['Arduino IDE + TinkerCad', 'C++', 'ESP32']) await expect(panel(page)).toContainText(t);
-  const cta = page.locator('[data-cta="class-super-builder-instagram"]');
+  const cta = page.locator('[data-cta="class-super-builder-daftar"]');
   await expect(cta).toBeVisible();
-  await expect(cta).toContainText('Tanya kelas ini via Instagram');
-  await expect(cta).toHaveAttribute('href', 'https://www.instagram.com/kira_academy/');
+  await expect(cta).toContainText('Daftar kelas ini');
+  await expect(cta).toHaveAttribute('href', 'https://lms.academykira.com/daftar');
 });
 
 test('jalur belajar 5 tahap berurutan & daftar 17 modul', async ({ page }) => {

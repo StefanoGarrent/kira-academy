@@ -1,14 +1,16 @@
 import { test, expect } from '@playwright/test';
 
-const IG = 'https://www.instagram.com/kira_academy/';
+const DAFTAR = 'https://lms.academykira.com/daftar';
 
-test('hero: judul, CTA instagram & sekolah, lokasi', async ({ page }) => {
+test('hero: judul, CTA daftar & sekolah, lokasi', async ({ page }) => {
   await page.goto('/');
   const h1 = page.locator('h1');
   for (const w of ['Robotics', 'Drone', 'AI']) await expect(h1).toContainText(w);
-  const ig = page.locator('[data-cta="hero-instagram"]');
-  await expect(ig).toHaveAttribute('href', IG);
-  await expect(ig).toContainText('DM kami di Instagram');
+  const daftar = page.locator('[data-cta="hero-daftar"]');
+  await expect(daftar).toHaveAttribute('href', DAFTAR);
+  await expect(daftar).toContainText('Daftar Sekarang');
+  await expect(page.locator('[data-cta="nav-daftar"]')).toHaveAttribute('href', DAFTAR);
+  await expect(page.locator('[data-cta="menu-daftar"]')).toHaveAttribute('href', DAFTAR);
   await expect(page.locator('[data-cta="hero-sekolah"]')).toHaveAttribute('href', '#sekolah');
   await expect(page.locator('#hero')).toContainText('Jakarta Barat');
 });

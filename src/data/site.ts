@@ -3,14 +3,14 @@ import type { SiteConfig } from './types';
 /**
  * SATU-SATUNYA tempat untuk mengubah kontak & link di website.
  * - Nomor WA admin sudah ada  → isi `whatsapp` (format 62812xxxx). Tombol "Chat Admin" otomatis pindah ke WhatsApp.
- * - LMS sudah siap            → ganti `registerUrl` ke halaman pendaftaran LMS.
+ * - `registerUrl`             → formulir pendaftaran calon siswa di LMS (tombol "Daftar Sekarang").
  */
 export const site: SiteConfig = {
   name: 'KIRA Academy',
   instagram: { handle: '@kira_academy', url: 'https://www.instagram.com/kira_academy/' },
   whatsapp: '6281295031000', // WA admin (+62 812-9503-1000)
   email: 'admisikira@gmail.com',
-  registerUrl: 'https://www.instagram.com/kira_academy/',
+  registerUrl: 'https://lms.academykira.com/daftar',
   address:
     'Ruko Daan Mogot Baru, Jl. Bedugul No.15a Blok 5B, RT.8/RW.12, Kalideres, Kota Jakarta Barat, Daerah Khusus Ibukota Jakarta 11840',
   mapsPlaceUrl: 'https://maps.app.goo.gl/isP6mHfPRoXkJAxd9', // tombol Petunjuk Arah
