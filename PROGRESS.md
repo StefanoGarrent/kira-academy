@@ -64,6 +64,7 @@ Setiap task diselesaikan dengan urutan: tulis tes → bangun → tes lulus → c
 | Foto kegiatan asli | ⏳ opsional | Galeri, Hero |
 | Review deskripsi kelas & perangkat (draf hasil riset, lihat docs/research/deskripsi-kelas-perangkat.md) | ⏳ siap direview | Pemilih jenjang, Perangkat |
 | Domain sendiri | ✅ academykira.com (Rumahweb, deploy otomatis via GitHub Actions + FTPS) | Deploy |
+| Tombol daftar ke formulir LMS | ✅ 2026-12-13: semua tombol daftar → https://lms.academykira.com/daftar ("Daftar Sekarang"); Instagram tetap di Galeri & Kontak | Hero, Nav, Pemilih jenjang, Kontak |
 
 ## Catatan
 - Semua link kontak/daftar diubah di satu file: `src/data/site.ts`.

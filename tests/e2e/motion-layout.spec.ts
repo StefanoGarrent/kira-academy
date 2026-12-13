@@ -51,7 +51,7 @@ test('semua section terlihat setelah di-scroll sampai bawah', async ({ page }) =
 test('chat melayang tidak menutupi CTA', async ({ page }, info) => {
   test.skip(info.project.name !== 'mobile', 'khusus HP');
   await page.goto('/');
-  for (const sel of ['[data-cta="hero-instagram"]', '[data-cta="hero-sekolah"]', '[data-cta="kontak-arah"]', '[data-cta="kontak-instagram"]']) {
+  for (const sel of ['[data-cta="hero-daftar"]', '[data-cta="hero-sekolah"]', '[data-cta="kontak-arah"]', '[data-cta="kontak-daftar"]']) {
     const target = page.locator(sel);
     await target.scrollIntoViewIfNeeded();
     await page.waitForTimeout(450); // tunggu transisi sembunyi/tampil (300ms)

@@ -23,7 +23,7 @@ Semua link ada di **satu file**: [`src/data/site.ts`](src/data/site.ts).
 | Nomor WhatsApp admin sudah ada | `whatsapp: '62812xxxxxxx'` → tombol "Chat Admin" otomatis pindah ke WhatsApp |
 | Email resmi | `email: 'halo@kiraacademy.id'` → muncul di Kontak & Footer |
 | Lokasi tepat di Google Maps | `mapsPlaceUrl: 'https://maps.app.goo.gl/...'` → tombol "Petunjuk Arah" |
-| Pendaftaran pindah ke LMS | `registerUrl: 'https://app.kiraacademy.id/daftar'` → semua tombol "DM/Daftar" |
+| Pendaftaran (formulir LMS) | `registerUrl: 'https://lms.academykira.com/daftar'` → semua tombol "Daftar Sekarang" / "Daftar kelas ini" |
 
 ## Mengubah isi
 

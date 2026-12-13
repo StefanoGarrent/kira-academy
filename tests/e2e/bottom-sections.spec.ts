@@ -27,6 +27,9 @@ test('galeri: 5 feed, link instagram, tombol geser', async ({ page }) => {
   for (const alt of await g.locator('img').evaluateAll((els) => els.map((e) => e.getAttribute('alt') ?? '')))
     expect(alt.length).toBeGreaterThan(10);
   await expect(page.locator('[data-cta="galeri-instagram"]')).toHaveAttribute('href', IG);
+  // Instagram tetap untuk galeri; tombol daftar di Kontak menuju formulir LMS.
+  await expect(page.locator('[data-cta="kontak-daftar"]')).toHaveAttribute('href', 'https://lms.academykira.com/daftar');
+  await expect(page.locator('[data-cta="kontak-daftar"]')).toContainText('Daftar Sekarang');
   const track = g.locator('[data-track]');
   await track.scrollIntoViewIfNeeded();
   const before = await track.evaluate((e) => e.scrollLeft);

@@ -30,8 +30,8 @@ const pending = [!site.whatsapp && 'WhatsApp', !site.email && 'email'].filter(Bo
       </ul>
       {pending.length > 0 && <p class="mt-4 text-sm text-ink/75">Kontak {pending.join(' & ')} segera tersedia.</p>}
       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-        <CtaButton href={registerLink(site)} external cta="kontak-instagram">
-          <Icon name="instagram" class="size-5" /> DM kami di Instagram
+        <CtaButton href={registerLink(site)} external cta="kontak-daftar">
+          <Icon name="calendar" class="size-5" /> Daftar Sekarang
         </CtaButton>
         <CtaButton href={mapsDirectionsUrl(site)} external cta="kontak-arah" variant="secondary">
           <Icon name="pin" class="size-5" /> Petunjuk Arah
