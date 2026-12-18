@@ -11,7 +11,7 @@ interface OrgUrls {
 
 /**
  * Data terstruktur schema.org agar Google memahami KIRA sebagai tempat kursus
- * di Kalideres, Jakarta Barat (nama, alamat, kontak, titik peta).
+ * di Jakarta Barat (nama, alamat, kontak, titik peta).
  */
 export function organizationJsonLd(site: SiteConfig, urls: OrgUrls) {
   const [lat, lng] = (site.mapsCoords ?? '').split(',').map(Number);
@@ -20,7 +20,7 @@ export function organizationJsonLd(site: SiteConfig, urls: OrgUrls) {
     '@type': ['EducationalOrganization', 'LocalBusiness'],
     name: site.name,
     description:
-      'Kursus robotik, coding, drone & AI untuk anak SD, SMP, dan SMA di Kalideres, Jakarta Barat, termasuk ekstrakurikuler sekolah.',
+      'Kursus robotik, coding, drone & AI untuk anak SD, SMP, dan SMA di Jakarta Barat, termasuk ekstrakurikuler sekolah.',
     url: urls.url,
     logo: urls.logo,
     image: urls.image,
