@@ -31,7 +31,7 @@ test('judul & deskripsi memakai istilah yang dicari orang tua', async ({ page })
   const desc = await page.locator('meta[name="description"]').getAttribute('content');
   expect(desc).toMatch(/kursus robotik/i);
   expect(desc).toMatch(/coding anak/i);
-  expect(desc).toContain('Kalideres, Jakarta Barat');
+  expect(desc).toContain('Jakarta Barat');
   expect(desc!.length).toBeLessThanOrEqual(170);
 });
 

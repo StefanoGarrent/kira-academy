@@ -20,7 +20,7 @@ import { organizationJsonLd } from '../lib/seo';
 
 const title = 'Kursus Robotik, Coding & AI Anak di Jakarta Barat | KIRA Academy';
 const description =
-  'Kursus robotik & coding anak SD–SMA di Kalideres, Jakarta Barat. Belajar Robotics, Drone & AI lewat praktik dengan uKit, Arduino & Python. Ada ekstrakurikuler sekolah.';
+  'Kursus robotik & coding anak SD–SMA di Jakarta Barat. Belajar Robotics, Drone & AI lewat praktik dengan uKit, Arduino & Python. Ada ekstrakurikuler sekolah.';
 const abs = (path: string) => new URL(path, Astro.site).toString();
 const jsonLd = organizationJsonLd(site, { url: abs('/'), logo: abs(logo.src), image: abs(ogImage.src) });
 ---
