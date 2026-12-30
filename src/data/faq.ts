@@ -7,7 +7,7 @@ export const faq: FaqItem[] = [
   },
   {
     q: 'Di mana lokasi kelasnya?',
-    a: 'Kelas on-site berlangsung di Ruko Daan Mogot Baru, Jl. Bedugul No.15a Blok 5B, Kalideres, Jakarta Barat.',
+    a: 'Kelas on-site berlangsung di Ruko Daan Mogot Baru, Jl. Bedugul 5-B/16, Kalideres, Jakarta Barat.',
   },
   {
     q: 'Bagaimana cara mendaftar?',

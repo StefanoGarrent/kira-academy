@@ -12,12 +12,12 @@ export const site: SiteConfig = {
   email: 'admisikira@gmail.com',
   registerUrl: 'https://lms.academykira.com/daftar',
   address:
-    'Ruko Daan Mogot Baru, Jl. Bedugul No.15a Blok 5B, RT.8/RW.12, Kalideres, Kota Jakarta Barat, Daerah Khusus Ibukota Jakarta 11840',
+    'Ruko Daan Mogot Baru, Jl. Bedugul 5-B/16, Kalideres, Kec. Kalideres, Kota Jakarta Barat, Daerah Khusus Ibukota Jakarta 11840',
   mapsPlaceUrl: 'https://maps.app.goo.gl/isP6mHfPRoXkJAxd9', // tombol Petunjuk Arah
   mapsCoords: '-6.148316,106.708004', // titik ruko dari link Google Maps di atas (untuk peta tersemat)
   // Alamat yang sama, dipecah untuk Google (data terstruktur). Ubah bersamaan dengan `address`.
   postalAddress: {
-    streetAddress: 'Ruko Daan Mogot Baru, Jl. Bedugul No.15a Blok 5B, RT.8/RW.12',
+    streetAddress: 'Ruko Daan Mogot Baru, Jl. Bedugul 5-B/16',
     addressLocality: 'Kalideres, Jakarta Barat',
     addressRegion: 'DKI Jakarta',
     postalCode: '11840',

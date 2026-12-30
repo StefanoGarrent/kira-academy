@@ -26,7 +26,7 @@ test('JSON-LD: kontak dari site.ts (telepon internasional, email, Instagram)', (
 test('JSON-LD: alamat terstruktur, titik peta & area layanan', () => {
   expect(ld.address).toEqual({
     '@type': 'PostalAddress',
-    streetAddress: 'Ruko Daan Mogot Baru, Jl. Bedugul No.15a Blok 5B, RT.8/RW.12',
+    streetAddress: 'Ruko Daan Mogot Baru, Jl. Bedugul 5-B/16',
     addressLocality: 'Kalideres, Jakarta Barat',
     addressRegion: 'DKI Jakarta',
     postalCode: '11840',
